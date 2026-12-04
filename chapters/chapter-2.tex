@@ -83,6 +83,28 @@ Terdapat beberapa \textit{research gap} yang bisa diidentifikasi:
     dampaknya pada presisi retrieval dan kualitas jawaban.
 \end{enumerate}
 
+\section{Analisis Kritis dan Limitasi Literatur}
+\begin{enumerate}
+    \item PDFTriage \cite{saad2023pdftriage}: dataset berbahasa Inggris dan PDF relatif
+    bersih; asumsi layout terdeteksi baik sehingga belum menguji PDF institusional
+    Indonesia yang sering tidak konsisten. Sistem ini belum menilai dampak segmentasi
+    paragraf logis vs jendela tetap yang dibutuhkan pada dokumen panjang.
+    \item DPR \cite{karpukhin2020dpr}: representasi sepasang vektor dapat melupakan
+    detail leksikal; ColBERT/ANCE menawarkan presisi lebih tinggi namun biaya indeks
+    dan inferensi lebih berat. Penelitian ini mengevaluasi DPR/dense hanya jika BM25
+    gagal memenuhi target recall, sehingga mengontrol biaya komputasi.
+    \item IndoBERT/IndoBERT-Lite \cite{wilie2020indonlu,wilie2020indobert}: pralatih di
+    data umum sehingga tidak peka terhadap struktur PDF dan batas panjang 512 token;
+    perlu strategi segmentasi (stride) dan penandaan lokasi paragraf agar jawaban tetap
+    terlacak.
+    \item SEACrowd \cite{lovenia2024seacrowd}: menyediakan benchmark lintas bahasa, tapi
+    belum fokus ke PDF/long-document QA; kontribusinya lebih pada validasi bahasa dan
+    sumber data tambahan.
+    \item SLP \cite{jurafsky2025slp}: referensi teoritis yang kuat namun tidak memberi
+    artefak implementatif; perlu disubstitusi dengan eksperimen sendiri untuk konteks
+    PDF Indonesia.
+\end{enumerate}
+
 \section{Ringkasan Literatur} \label{II.Ringkasan}
 \begin{longtable}{|p{0.04\textwidth}|p{0.26\textwidth}|p{0.26\textwidth}|p{0.14\textwidth}|p{0.2\textwidth}|}
     \caption{Ringkasan literatur kunci} \label{table:2.literasi}\\
