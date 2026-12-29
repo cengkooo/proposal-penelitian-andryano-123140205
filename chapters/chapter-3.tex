@@ -54,18 +54,19 @@ Data primer penelitian ini menggunakan korpus terbuka DEAM (\textit{Database for
 Tahapan penyiapan dan prapemrosesan data dijalankan melalui empat prosedur:
 \begin{enumerate}[leftmargin=*,nosep]
   \item Pemotongan \textit{offset} pemanasan (\textit{lead-in truncation}): sesuai protokol resmi DEAM, 15 detik pertama dari setiap klip audio diabaikan karena merupakan fase penyesuaian anotator manusia terhadap stimulus lagu. Dari total 45 detik durasi klip, segmen detik ke-15 hingga detik ke-44,5 dipertahankan, menghasilkan tepat 30 detik data representatif (60 \textit{timestamp} telemetri per lagu pada laju 2~Hz).
-  \item Normalisasi ruang emosi simetris: nilai anotasi mentah DEAM pada rentang skala $[1{,}0, 9{,}0]$ ditransformasikan secara linier ke koordinat Cartesian simetris $[-1{,}0, +1{,}0]$ melalui Persamaan~\eqref{eq:norm}:
+  \item Normalisasi ruang emosi simetris: anotasi statis DEAM (\texttt{valence\_mean} dan \texttt{arousal\_mean}, rentang teramati $[1{,}6, 8{,}4]$ dan $[1{,}6, 8{,}1]$ pada skala Likert $[1{,}0, 9{,}0]$) ditransformasikan secara linier ke koordinat Cartesian simetris $[-1{,}0, +1{,}0]$ melalui Persamaan~\eqref{eq:norm} (diimplementasikan sebagai $\mathrm{clip}((x - 5{,}0)/4{,}0, -1{,}0, +1{,}0)$):
   \begin{equation}
     v_{\mathrm{norm}} = 2 \cdot \left(\frac{v - v_{\min}}{v_{\max} - v_{\min}}\right) - 1, \quad a_{\mathrm{norm}} = 2 \cdot \left(\frac{a - a_{\min}}{a_{\max} - a_{\min}}\right) - 1
     \label{eq:norm}
   \end{equation}
-  dengan $v_{\min} = 1{,}0$ dan $v_{\max} = 9{,}0$. Transformasi ini menempatkan titik netralitas afektif tepat pada pusat koordinat $(0, 0)$.
+  dengan $v_{\min} = a_{\min} = 1{,}0$ dan $v_{\max} = a_{\max} = 9{,}0$, sehingga titik netralitas afektif berada tepat pada $(0, 0)$. Sebaliknya, berkas anotasi dinamis 2~Hz (\texttt{valence.csv} dan \texttt{arousal.csv}) pada rilis resmi DEAM sudah berada dalam skala $[-1{,}0, +1{,}0]$ (rentang teramati pada segmen stabil detik ke-15,0 sampai ke-44,5 adalah $[-0{,}679353, 0{,}716]$ untuk \textit{Valence} dan $[-0{,}772351, 0{,}83]$ untuk \textit{Arousal}; tanpa nilai kosong), sehingga langsung digunakan tanpa penskalaan ulang.
   \item Penyaringan derau persepsi (\textit{noise smoothing}): untuk meredam fluktuasi mikro sesaat pada deret waktu anotasi berfrekuensi 2~Hz, penelitian ini menerapkan \textit{moving average filter} 1D berukuran jendela 3 \textit{timestamp} (1,5 detik) sebagaimana dirumuskan pada Persamaan~\eqref{eq:smooth}:
   \begin{equation}
     \bar{v}_t = \frac{1}{3} \sum_{i=-1}^{1} v_{t+i}, \quad \bar{a}_t = \frac{1}{3} \sum_{i=-1}^{1} a_{t+i}
     \label{eq:smooth}
   \end{equation}
-  \item Protokol integritas data bebas kebocoran (\textit{song-level holdout split}): mengadopsi audit kebocoran data Wen et al.~\cite{wen2025leakage}, pemisahan dataset dilakukan berbasis identitas lagu utuh (\textit{song-disjoint}), bukan pemisahan \textit{frame} atau jendela waktu secara acak. Wen et al.~\cite{wen2025leakage} menunjukkan bahwa validasi silang acak tidak sah untuk sampel deret waktu yang saling bergantung dan bahwa pemrosesan audio lagu utuh (\textit{full-song encoding}) membocorkan informasi pasca-\textit{cutoff} (selisih L2 relatif 0,350 hingga 0,445 pada 10 detik sebelum batas potong). Korpus dibagi menjadi himpunan indeks basis sebesar 80\% (1.442 lagu) dan himpunan uji validasi sebesar 20\% (360 lagu).
+  Pada dua titik tepi segmen stabil ($t = 0$ dan $t = 59$), jendela perata bergerak hanya menghitung rata-rata dari dua titik yang tersedia (\texttt{min\_periods=1}).
+  \item Protokol integritas data bebas kebocoran (\textit{song-level holdout split}): mengadopsi audit kebocoran data Wen et al.~\cite{wen2025leakage}, pemisahan dataset dilakukan berbasis identitas lagu utuh (\textit{song-disjoint}), bukan pemisahan \textit{frame} atau jendela waktu secara acak. Wen et al.~\cite{wen2025leakage} menunjukkan bahwa validasi silang acak tidak sah untuk sampel deret waktu yang saling bergantung dan bahwa pemrosesan audio lagu utuh (\textit{full-song encoding}) membocorkan informasi pasca-\textit{cutoff} (selisih L2 relatif 0,350 hingga 0,445 pada 10 detik sebelum batas potong). Mengacu pada manifest terstratifikasi empat kuadran emosi Russell (\texttt{split\_summary.json}, \texttt{seed=42}, tanpa tumpang tindih antarhimpunan), korpus 1.802 lagu dibagi dengan rasio 70\%/15\%/15\% menjadi himpunan latih sebesar 1.261 lagu (69,98\%; untuk \textit{fitting} parameter prapemrosesan IQR, Yeo-Johnson, PCA, dan penskalaan \textit{MinMax}), himpunan validasi sebesar 270 lagu (14,98\%; untuk penyetelan bobot $(w_{\mathrm{audio}}, w_{\mathrm{traj}}, w_{\mathrm{bjc}})$ dan hiperparameter), serta himpunan uji akhir sebesar 271 lagu (15,04\%; evaluasi akhir bebas kebocoran pada tahap Tugas Akhir~2).
 \end{enumerate}
 
 \subbagian{3.3 Perancangan Sistem/Model}
@@ -76,9 +77,10 @@ Arsitektur model usulan terdiri atas dua tahapan komputasi modular yang bekerja 
 \subsubsection*{3.3.1 Tahap 1: Pembangkitan Kandidat Berbasis KNN}
 Diberikan titik awal suasana hati $\mathbf{p}_{\mathrm{start}} = (v_s, a_s)$ pada posisi ke-0, titik akhir target $\mathbf{p}_{\mathrm{target}} = (v_t, a_t)$ pada posisi ke-$(M-1)$, dan panjang daftar putar $M$, setiap titik acuan perantara (\textit{waypoint}) $\mathbf{w}_j$ dihitung secara adaptif dari koordinat rata-rata lagu terakhir yang terpilih $\bar{\mathbf{p}}_{L_{j-1}}$ menggunakan Persamaan~\eqref{eq:waypoint}:
 \begin{equation}
-  \mathbf{w}_j = \bar{\mathbf{p}}_{L_{j-1}} + \frac{\mathbf{p}_{\mathrm{target}} - \bar{\mathbf{p}}_{L_{j-1}}}{(M - 1) - j}, \quad \forall j \in \{1, 2, \dots, M-2\}
+  \mathbf{w}_j = \bar{\mathbf{p}}_{L_{j-1}} + \frac{\mathbf{p}_{\mathrm{target}} - \bar{\mathbf{p}}_{L_{j-1}}}{M - j}, \quad \forall j \in \{1, 2, \dots, M-2\}
   \label{eq:waypoint}
 \end{equation}
+Karena lagu terakhir terpilih $L_{j-1}$ berada pada indeks $j - 1$ dan lagu tujuan pada indeks $M - 1$, sisa langkah transisi bernilai $(M - 1) - (j - 1) = M - j$ (misalnya pada $j = M - 2$, penyebut bernilai 2 sehingga $\mathbf{w}_{M-2}$ berada tepat di tengah menuju $\mathbf{p}_{\mathrm{target}}$).
 Untuk setiap titik acuan $\mathbf{w}_j$, algoritma KNN menelusuri $K$ lagu kandidat terdekat ($K=20$) di ruang \textit{Valence-Arousal} berdasarkan jarak Euclidean terhadap titik rata-rata global lagu $\bar{\mathbf{p}}_k$ sesuai Persamaan~\eqref{eq:knn-dist}:
 \begin{equation}
   d_{\mathrm{target}}(\mathbf{w}_j, \bar{\mathbf{p}}_k) = \|\mathbf{w}_j - \bar{\mathbf{p}}_k\|_2 = \sqrt{(v_{w, j} - \bar{v}_k)^2 + (a_{w, j} - \bar{a}_k)^2}
@@ -124,12 +126,12 @@ dengan $\mathrm{Sim}_{\mathrm{audio}}(L_{j-1}, L_k) \in [-1{,}0, +1{,}0]$ menyat
 
 Untuk menjamin keterulangan eksperimen (\textit{reproducibility}), lingkungan komputasi dan perangkat lunak ditetapkan secara spesifik sebagai berikut:
 \begin{enumerate}[leftmargin=*,nosep]
-  \item Perangkat keras: prosesor kelas desktop/workstation multi-inti (Intel Core i7 / AMD Ryzen 7), memori utama 32~GB DDR4 RAM, dan GPU NVIDIA GeForce RTX 3070 Ti (8~GB VRAM) untuk akselerasi operasi tensor.
-  \item Sistem operasi: Microsoft Windows 11 Pro 64-bit.
-  \item Bahasa pemrograman dan manajemen dependensi: Python 3.10.x dengan manajer paket deterministik \texttt{uv}.
-  \item Pustaka komputasi: \texttt{torch} (versi 2.2+ dengan dukungan CUDA 12.1)~\cite{paszke2019pytorch} untuk komputasi jarak matriks dan penelusuran KNN, \texttt{librosa} (0.10.1)~\cite{mcfee2015librosa} dan \texttt{scipy}~\cite{virtanen2020scipy} untuk pemrosesan sinyal audio dan filter deret waktu, \texttt{scikit-learn} (1.3+)~\cite{pedregosa2011scikit} untuk struktur pencarian tetangga terdekat, serta \texttt{numpy} (1.24+)~\cite{harris2020array} dan \texttt{pandas}~\cite{mckinney2010data} untuk manipulasi data telemetri.
+  \item Perangkat keras dan lingkungan \textit{cloud} (replikasi DMDD, pembanding naif, serta EDA dinamika DEAM 2~Hz pada commit \texttt{c51c8bb}): runtime Google Colab berbasis Linux dengan GPU NVIDIA Tesla T4 (15.360~MiB VRAM, Driver 580.82.07, CUDA 13.0) yang juga disiapkan untuk akselerasi tensor eksperimen model usulan pada tahap implementasi.
+  \item Perangkat keras dan lingkungan lokal (\texttt{redmibook-cpu}, replikasi DMDD serta irisan DMDD dan MSD-224): prosesor Intel Core i3-1115G4 (3,00~GHz), memori utama 8~GB RAM (7,8~GB terbaca sistem), dan sistem operasi Microsoft Windows 10 (build 10.0.19045).
+  \item Bahasa pemrograman dan manajemen dependensi: Python 3.13.18 (\texttt{pytest} 9.2.0) pada Google Colab serta Python 3.11.15 pada lingkungan virtual lokal \texttt{ta-experiment}, dengan manajer paket \texttt{uv} untuk reproduksibilitas dependensi.
+  \item Pustaka komputasi terverifikasi: pada lingkungan lokal mencakup \texttt{librosa} (0.11.0)~\cite{mcfee2015librosa}, \texttt{scipy} (1.17.1)~\cite{virtanen2020scipy}, \texttt{scikit-learn} (1.9.1)~\cite{pedregosa2011scikit}, \texttt{numpy} (2.4.6)~\cite{harris2020array}, \texttt{pandas} (3.1.2)~\cite{mckinney2010data}, \texttt{h5py} (3.16.0), dan \texttt{wandb} (0.32.0); pada Google Colab mencakup \texttt{wandb} (0.32.0) dengan pustaka dasar runtime Colab. Kerangka kerja \texttt{torch}~\cite{paszke2019pytorch} disiapkan pada runtime GPU Google Colab untuk tahap implementasi model usulan (belum dipasang pada lingkungan CPU lokal).
   \item Penguncian benih acak: seluruh proses stokastik dikunci menggunakan \texttt{seed=42}.
-  \item Struktur repositori kode sumber: modul dibangun secara terpisah pada direktori \texttt{Eksperimen/} meliputi \texttt{src/models/baseline\_gaur/} (pemuat data DEAM, prapemrosesan PCA, penelusuran KNN tahap pertama, dan selektor akustik tahap kedua model acuan), \texttt{src/models/proposed\_trajectory/} (ekstraksi trajektori 2~Hz, penyelarasan trajektori, penalti $\mathcal{BJC}$, serta pembangkit daftar putar usulan), \texttt{code/} (skrip pengujian komparatif dan ablasi), \texttt{src/tests/} (uji unit sebelum sesi \textit{code walkthrough} sidang), serta \texttt{results/} (grafik, tabel metrik, daftar putar, dan log eksperimen).
+  \item Struktur repositori kode sumber: modul dibangun secara terpisah pada direktori \texttt{Eksperimen/} meliputi \texttt{src/models/baseline\_gaur/} (pemuat data DMDD/DEAM, ekstraktor MSD, prapemrosesan PCA/\textit{outlier}, penelusuran KNN tahap pertama, dan selektor akustik tahap kedua model acuan), \texttt{src/models/proposed\_trajectory/} (ekstraksi trajektori 2~Hz, penyelarasan trajektori, penalti $\mathcal{BJC}$, serta pembangkit daftar putar usulan), \texttt{code/} (skrip pengujian komparatif dan ablasi), \texttt{src/tests/} (uji unit sebelum sesi \textit{code walkthrough} sidang), serta \texttt{results/} (grafik, tabel metrik, daftar putar, dan log eksperimen).
 \end{enumerate}
 
 \subbagian{3.5 Metode Pengujian dan Evaluasi Komputasional Objektif}
@@ -141,77 +143,80 @@ Kinerja daftar putar dievaluasi menggunakan tiga metrik kuantitatif objektif. Pe
   \mathcal{S} = \frac{1}{M-1} \sum_{j=1}^{M-1} \|\mathbf{p}_{\mathrm{outro}}(L_j) - \mathbf{p}_{\mathrm{intro}}(L_{j+1})\|_2
   \label{eq:smoothness}
 \end{equation}
-Nilai $\mathcal{S}$ yang semakin kecil menunjukkan transisi antartrek yang semakin halus. Kedua, \textit{Evenness Index} ($\mathcal{E}$) yang mengukur variansi laju perubahan jarak Euclidean antar-waypoint pada Persamaan~\eqref{eq:evenness}:
+Nilai $\mathcal{S}$ yang semakin kecil menunjukkan transisi antartrek yang semakin halus. Kedua, \textit{Evenness Index} ($\mathcal{E}$) yang mengukur variansi sampel (\textit{ddof}=1) atas jarak langkah RMSE ternormalisasi antarlagu terpilih berurutan $L_j$ dan $L_{j+1}$ (dengan $M \ge 3$; bernilai $0$ untuk $M \le 2$) pada Persamaan~\eqref{eq:evenness}:
 \begin{equation}
-  \mathcal{E} = \frac{1}{M-1} \sum_{j=1}^{M-1} \left(d_j - \bar{d}\right)^2, \quad d_j = \|\mathbf{w}_{j+1} - \mathbf{w}_j\|_2
+  \mathcal{E} = \frac{1}{M-2} \sum_{j=1}^{M-1} \left(d_j - \bar{d}\right)^2, \quad d_j = \frac{\|\mathbf{x}_{L_{j+1}} - \mathbf{x}_{L_j}\|_2}{\sqrt{D}}
   \label{eq:evenness}
 \end{equation}
-Nilai $\mathcal{E}$ yang mendekati nol menandakan kecepatan progresi emosi yang seragam. Ketiga, \textit{Cumulative Boundary Jump Cost} ($\mathcal{CBJC}$) yang mengakumulasikan total penalti lompatan perbatasan di sepanjang daftar putar melalui Persamaan~\eqref{eq:cbjc}:
+dengan $\bar{d} = \frac{1}{M-1}\sum_{j=1}^{M-1} d_j$, serta $\mathbf{x}_{L_j} \in \mathbb{R}^{D}$ menyatakan vektor koordinat \textit{Valence-Arousal} $\bar{\mathbf{p}}_{L_j}$ ($D = 2$) untuk \textit{Evenness V-A} atau vektor fitur akustik hasil reduksi PCA ($D = 12$) untuk \textit{Evenness Audio}. Pembagian dengan $\sqrt{D}$ mengikuti maksud teks Gaur~\cite{gaur2023mooddynamic} untuk menormalkan jarak langkah terhadap jumlah dimensi fitur (alih-alih salah cetak $\sqrt{N}$ pada dokumen aslinya). Pada Subbab~3.5.1, indeks lagu menggunakan penomoran berbasis satu ($L_1, \dots, L_M$, berkorespondensi dengan indeks array berbasis nol $0, \dots, M-1$ pada kode). Nilai $\mathcal{E}$ yang mendekati nol menandakan kecepatan progresi antartrek yang seragam. Ketiga, \textit{Cumulative Boundary Jump Cost} ($\mathcal{CBJC}$) yang mengakumulasikan total penalti lompatan perbatasan di sepanjang daftar putar melalui Persamaan~\eqref{eq:cbjc}:
 \begin{equation}
   \mathcal{CBJC} = \sum_{j=1}^{M-1} \mathcal{BJC}(L_j, L_{j+1})
   \label{eq:cbjc}
 \end{equation}
 
 \subsubsection*{3.5.2 Skenario Pengujian Komparatif Skala Masif}
-Pengujian benchmark dijalankan secara otomatis dengan membangkitkan 540 sekuens daftar putar pada empat konfigurasi rute: rute diagonal kontinu (Q3 ke Q1) yang mereplikasi pengujian model acuan Gaur~\cite{gaur2023mooddynamic}, rute relaksasi (Q1 ke Q4), rute peningkatan energi (Q4 ke Q1), dan rute katarsis (Q2 ke Q4). Setiap konfigurasi diuji pada panjang daftar putar $M \in \{5, 10, 15\}$ trek dengan membandingkan Model Usulan (\textit{Two-Stage KNN + Dynamic Trajectory Alignment Reranker}), Model Acuan Gaur (\textit{Two-Stage KNN + Static-Point Matching}), dan Model Kontrol (\textit{Random Retrieval}).
+Pengujian benchmark dijalankan secara otomatis pada tahap implementasi dengan membangkitkan 540 sekuens daftar putar pada empat konfigurasi rute: rute diagonal kontinu (Q3 ke Q1) yang mereplikasi skenario acuan Gaur~\cite{gaur2023mooddynamic}, rute relaksasi (Q1 ke Q4), rute peningkatan energi (Q4 ke Q1), dan rute katarsis (Q2 ke Q4). Setiap konfigurasi diuji pada panjang daftar putar $M \in \{5, 10, 15\}$ trek dengan membandingkan Model Usulan (\textit{Two-Stage KNN + Dynamic Trajectory Alignment Reranker}), Model Acuan Gaur (\textit{Two-Stage KNN + Static-Point Matching}), dan Model Kontrol (\textit{Random Retrieval}). Untuk menjamin perbandingan yang setara (\textit{apple-to-apple}), Model Acuan Gaur akan dieksekusi ulang pada korpus DEAM menggunakan berkas ekstraksi fitur audio dan pemisahan \textit{song-level holdout split} yang sama dengan Model Usulan.
 
 \subsubsection*{3.5.3 Analisis Signifikansi Statistik Komputasional}
 Untuk membuktikan bahwa penurunan nilai \textit{Boundary Smoothness} ($\mathcal{S}$) bukan merupakan variasi acak, dilakukan uji beda non-parametrik berpasangan \textit{Wilcoxon Signed-Rank Test}~\cite{wilcoxon1945individual} dengan taraf signifikansi $\alpha = 0{,}05$. Hipotesis nol ($H_0$) menyatakan tidak terdapat perbedaan nilai $\mathcal{S}$ antara Model Usulan dan Model Acuan ($\mu_{\mathcal{S}, \mathrm{Usulan}} = \mu_{\mathcal{S}, \mathrm{Gaur}}$), sedangkan hipotesis alternatif ($H_1$) menyatakan Model Usulan menghasilkan nilai $\mathcal{S}$ yang lebih rendah ($\mu_{\mathcal{S}, \mathrm{Usulan}} < \mu_{\mathcal{S}, \mathrm{Gaur}}$). Penolakan $H_0$ ditetapkan pada nilai $p < 0{,}05$.
 
-\subsubsection*{3.5.4 Hasil Awal Replikasi Model Acuan}
-Sebagai pembuktian kelayakan teknis sebelum tahap implementasi penuh, algoritma model acuan Gaur dan Donnelly~\cite{gaur2023mooddynamic, gaur2024smooth} telah direplikasi pada keseluruhan 1.802 klip korpus DEAM untuk mengevaluasi kinerja penelusuran kandidat menggunakan tiga metrik jarak. Hasil komputasi awal disajikan pada Tabel~3.1.
+\subsubsection*{3.5.4 Verifikasi Replikasi Model Acuan pada DMDD dan MSD Subset}
+Sebagai pembuktian kelayakan teknis sebelum eksperimen komparatif utama pada korpus DEAM di tahap implementasi, algoritma dua tahap Gaur dan Donnelly~\cite{gaur2023mooddynamic, gaur2024smooth} telah direplikasi secara mandiri pada dataset aslinya, yaitu DMDD~\cite{delbouys2018mood} (18.644 lagu, 2.720 titik \textit{Valence-Arousal} unik yang cocok hingga enam angka desimal terhadap Tabel~2 dan Tabel~3 tesis Gaur~\cite{gaur2023mooddynamic}) serta irisan DMDD dengan \textit{Million Song Dataset} (MSD) Subset~\cite{bertinmahieux2011msd} (224 lagu dan 78 fitur audio). Ringkasan hasil replikasi DMDD mode \textit{mood-only} (4.500 daftar putar, 12 rute dua arah, $K \in \{3, 7, 11, 15, 19\}$, $M \in \{5, 12, 19\}$, 5 ulangan) disajikan berdampingan dengan acuan Tabel~15 baris \textit{Deezer} tesis Gaur~\cite{gaur2023mooddynamic} pada Tabel~\ref{tab:3.1}.
 
 \begin{center}
 \refstepcounter{table}\label{tab:3.1}
-{\bfseries Tabel 3.1 Hasil Pengujian Awal Replikasi Model Acuan pada Korpus DEAM}\par
-\addcontentsline{lot}{table}{\protect\numberline{3.1}Hasil Pengujian Awal Replikasi Model Acuan pada Korpus DEAM}
+{\bfseries Tabel \thetable\ Hasil Replikasi Model Acuan pada DMDD Mood-Only ($n = 4.500$)}\par
+\addcontentsline{lot}{table}{\protect\numberline{\thetable}Hasil Replikasi Model Acuan pada DMDD Mood-Only ($n = 4.500$)}
 \end{center}
 \vspace{-4pt}
-\begingroup\singlespacing\fontsize{8.5}{10.5}\selectfont\setlength{\tabcolsep}{3pt}\noindent
-\begin{tabularx}{\textwidth}{|l|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+\begingroup\singlespacing\fontsize{8}{10}\selectfont\setlength{\tabcolsep}{2.5pt}\noindent
+\begin{tabularx}{\textwidth}{|l|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
 \hline
-\rowcolor{shadeheader}\textbf{Metrik Jarak} & \textbf{Linearity Smoothness (PCC)} & \textbf{Evenness V-A} & \textbf{Evenness Audio} & \textbf{Langkah V-A} & \textbf{Langkah Audio} \\\hline
-Cosine & 0,9781 & 0,000349 & 0,005409 & 0,0436 & 0,3506 \\\hline
-Euclidean & 0,9876 & 0,000238 & 0,005082 & 0,0441 & 0,3106 \\\hline
-Manhattan & 0,9762 & 0,000290 & 0,004930 & 0,0435 & 0,2895 \\\hline
+\rowcolor{shadeheader}\textbf{Metrik Tahap 2} & \textbf{Rerata PCC} & \textbf{Std PCC} & \textbf{Median PCC} & \textbf{Variansi V-A} \\\hline
+Euclidean & 0,959330 & 0,129667 & 0,994810 & 0,000121 \\\hline
+Manhattan & 0,955119 & 0,138006 & 0,995031 & 0,000126 \\\hline
+Jaccard & 0,942946 & 0,166420 & 0,994699 & 0,000186 \\\hline
+Cosine & 0,961285 & 0,128072 & 0,998317 & 0,000832 \\\hline
+Random & 0,891755 & 0,204168 & 0,980047 & 0,000580 \\\hline
+Acuan Gaur~\cite{gaur2023mooddynamic} ($n = 120.000$) & 0,933566 & 0,159031 & 0,990886 & 0,000311 \\\hline
 \end{tabularx}
 \endgroup
 \vspace{2pt}
-\noindent{\fontsize{10}{12}\selectfont\textit{Sumber: Hasil komputasi pengujian awal replikasi model acuan pada repositori lokal (2026).}}\par
+\noindent{\fontsize{10}{12}\selectfont\textit{Sumber: Berkas \texttt{batch\_quadrant\_experiments\_dmdd.csv} replikasi lokal CPU (2026) dan Tabel~15 baris Deezer tesis Gaur~\cite{gaur2023mooddynamic}. Pada eksekusi GPU Colab, metrik Cosine mencatat rerata 0,961119 dan variansi 0,000836 akibat selisih presisi floating-point saat pemutusan seri.}}\par
 \vspace{6pt}
 
-Berdasarkan Tabel~3.1 (pengujian tunggal pembandingan tiga metrik jarak), ketiga konfigurasi jarak menghasilkan nilai korelasi kelurusan titik statis (\textit{Linearity Smoothness} PCC) di atas $0{,}97$. Untuk memverifikasi apakah skor tinggi tersebut bertahan lintas kuadran, dilakukan pula replikasi awal \textit{batch} 540 pengujian beruntun pada enam rute diagnostik (kombinasi $K \in \{5, 7, 15\}$, panjang $M \in \{5, 12, 19\}$, metrik Cosine dan Euclidean, serta 5 ulangan per kombinasi) sebagaimana dirangkum pada Tabel~3.2.
+Tabel~\ref{tab:3.1} memperlihatkan dua perilaku utama rujukan asli: metrik \textit{Cosine} menghasilkan variansi ukuran langkah hampir tujuh kali lipat lebih besar dibandingkan \textit{Euclidean} (0,000832 terhadap 0,000121) karena mengabaikan magnitudo langkah, sedangkan seluruh tingkat nilai $K$ ($3$ hingga $19$) pada \textit{Euclidean} menghasilkan nilai identik (0,959330) akibat keruntuhan mode \textit{mood-only} menjadi 1-NN efektif. Selanjutnya, 15 fitur Spotify dan 52 fitur segmen audio tidak dapat diambil ulang karena Spotify membatasi titik akhir \texttt{/v1/audio-features} dan \texttt{/v1/audio-analysis} sejak 27 November 2024 bagi aplikasi baru serta mode pengembangan tanpa persetujuan kuota diperpanjang sebelumnya~\cite{spotify2024webapi}. Pengujian dengan fitur audio terpisah karena itu dilakukan menggunakan irisan 224 lagu DMDD dan MSD Subset (78 fitur; 1.800 daftar putar, $K \in \{3, 7, 11\}$, $M \in \{5, 12\}$, 5 ulangan), sebagaimana dirangkum pada Tabel~\ref{tab:3.2}.
 
 \par\vspace{6pt}\noindent\begin{minipage}{\textwidth}
 \begin{center}
 \refstepcounter{table}\label{tab:3.2}
-{\bfseries Tabel 3.2 Ringkasan Rata-rata Linearity Smoothness (PCC) Replikasi Batch 540 per Rute}\par
-\addcontentsline{lot}{table}{\protect\numberline{3.2}Ringkasan Rata-rata Linearity Smoothness (PCC) Replikasi Batch 540 per Rute}
+{\bfseries Tabel \thetable\ Hasil Replikasi pada Irisan DMDD dan MSD-224 ($n = 1.800$)}\par
+\addcontentsline{lot}{table}{\protect\numberline{\thetable}Hasil Replikasi pada Irisan DMDD dan MSD-224 ($n = 1.800$)}
 \end{center}
 \vspace{-4pt}
-\begingroup\singlespacing\fontsize{8.5}{10.5}\selectfont\setlength{\tabcolsep}{4pt}\noindent
-\begin{tabularx}{\textwidth}{|l|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+\begingroup\singlespacing\fontsize{8}{10}\selectfont\setlength{\tabcolsep}{2.5pt}\noindent
+\begin{tabularx}{\textwidth}{|l|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
 \hline
-\rowcolor{shadeheader}\textbf{Rute Diagnostik (Batch 540)} & \textbf{Cosine} & \textbf{Euclidean} & \textbf{Status Rute Utama} \\\hline
-Diagonal Q3 ke Q1 & 0,9894 & 0,9916 & Rute resmi (1/4) \\\hline
-Diagonal Q2 ke Q4 & 0,9676 & 0,9624 & Rute resmi (2/4) \\\hline
-Vertikal Q1 ke Q4 & 0,7011 & 0,6720 & Rute resmi (3/4) \\\hline
-Vertikal Q2 ke Q3 & 0,9569 & 0,9462 & Diagnostik tambahan \\\hline
-Horizontal Q3 ke Q4 & 0,7885 & 0,8193 & Diagnostik tambahan \\\hline
-Horizontal Q1 ke Q2 & 0,6930 & 0,7082 & Diagnostik tambahan \\\hline
+\rowcolor{shadeheader}\textbf{Metrik Tahap 2} & \textbf{Mood PCC} & \textbf{Audio PCC} & \textbf{Variansi V-A} & \textbf{Variansi Audio} \\\hline
+Euclidean & 0,664590 & 0,353303 & 0,006515 & 0,006825 \\\hline
+Manhattan & 0,663765 & 0,350254 & 0,006707 & 0,007327 \\\hline
+Cosine & 0,663601 & 0,346215 & 0,006554 & 0,012844 \\\hline
+Jaccard & 0,661043 & 0,328128 & 0,006945 & 0,010499 \\\hline
+Random & 0,672509 & 0,334166 & 0,006382 & 0,011154 \\\hline
+Acuan Gaur~\cite{gaur2023mooddynamic} MSD ($n = 120.000$) & 0,873421 & -- & 0,001037 & -- \\\hline
 \end{tabularx}
 \endgroup
 \vspace{2pt}
-\noindent{\fontsize{10}{12}\selectfont\textit{Sumber: Agregasi berkas \texttt{batch\_quadrant\_experiments\_deam.csv} hasil replikasi lokal (2026). Rute resmi keempat (Q4 ke Q1) merupakan skenario arah balik dari Q1 ke Q4 yang dijadwalkan pada pengujian model usulan.}}
+\noindent{\fontsize{10}{12}\selectfont\textit{Sumber: Berkas \texttt{batch\_quadrant\_experiments\_dmdd\_msd224.csv} replikasi lokal CPU (2026) dan Tabel~15 baris MSD tesis Gaur~\cite{gaur2023mooddynamic}.}}
 \end{minipage}\par\vspace{6pt}
 
-Hasil pada Tabel~3.1 dan Tabel~3.2 menegaskan bahwa tingginya skor PCC ($0{,}9894$ hingga $0{,}9916$) terutama merupakan artefak rute diagonal buatan (Q3 ke Q1) yang mereduksi setiap lagu menjadi satu titik rata-rata, sedangkan pada rute vertikal lintas kuadran Q1 ke Q4 rata-rata PCC turun ke $0{,}6720$ hingga $0{,}7011$. Nilai rata-rata langkah audio pada Tabel~3.1 ($0{,}2895$ hingga $0{,}3506$) turut mengindikasikan ketimpangan tekstur suara antartrek berturutan. Data pada kedua tabel tersebut ditetapkan sebagai titik tolak pembandingan terhadap model usulan pada tahap implementasi lanjutan menggunakan metrik jarak \textit{Boundary Smoothness} ($\mathcal{S}$).
+Pada Tabel~\ref{tab:3.2}, uji peringkat bertanda Wilcoxon berpasangan ($N = 360$) mengonfirmasi ketiadaan perbedaan signifikan \textit{Mood PCC} antar seluruh sepuluh pasangan metrik ($p > 0{,}22$), sedangkan \textit{Jaccard} mencatat \textit{Audio PCC} terendah (0,328128) dan \textit{Cosine} mencatat variansi langkah audio tertinggi (0,012844). Perbedaan angka absolut \textit{Mood PCC} terhadap Tabel~15 Gaur (0,6646 dibandingkan 0,8734) wajar terjadi akibat ukuran irisan MSD Subset yang jauh lebih kecil (224 dibandingkan 17.751 lagu dari arsip penuh $\sim$280~GB) serta 5 ulangan acak per konfigurasi dibandingkan 120.000 daftar putar. Analisis arah lintasan 12 rute (metrik \textit{Euclidean}) turut mengonfirmasi hierarki Tabel~18 tesis Gaur~\cite{gaur2023mooddynamic} bahwa rute diagonal menghasilkan kelurusan paling tinggi (0,9979 pada DMDD; 0,8892 pada MSD-224) dibandingkan kategori vertikal (0,9351; 0,6013) dan horizontal (0,9450; 0,5033). Sebagai catatan transparansi, rute tunggal terendah pada replikasi ini adalah \textit{Vertical} Q3 ke Q2 dan Q2 ke Q3 (DMDD 0,8828; MSD-224 0,4078 sampai 0,4481), berbeda dari Tabel~18 tesis Gaur yang menempatkan pasangan II--III sebagai non-diagonal tertinggi (0,8888--0,8897; 1.770 titik unik) dan \textit{Horizontal} I--II sebagai terendah (0,7946--0,7961); perbedaan ini dipicu pergeseran titik asal $(0,0)$ akibat \textit{min-max scaling} koordinat DMDD ke $[-1, +1]$ (titik unik Q2 menyusut dari 832 menjadi 497, sedangkan Q4 naik dari 339 menjadi 622) serta jumlah ulangan acak yang terbatas. Seluruh keterbatasan DMDD/MSD tersebut serta absennya anotasi emosi dinamis internal lagu melandasi pelaksanaan pengujian komparatif utama model acuan melawan model usulan secara setara pada korpus DEAM di tahap implementasi Tugas Akhir~2.
 
 \subsubsection*{3.5.5 Desain Uji Ablasi (Trajectory Filter ON vs OFF)}
-Untuk membuktikan bahwa perbaikan kelancaran transisi ($\mathcal{S}$) dan penurunan akumulasi penalti ($\mathcal{CBJC}$) berasal secara kausal dari komponen penyelarasan trajektori dinamis, penelitian ini menerapkan uji ablasi terkontrol (\textit{ablation study}) sebagaimana diformalkan oleh Meyes et al.~\cite{meyes2019ablation} dan dipraktikkan pada arsitektur \textit{playlist continuation} dua tahap oleh Bendada et al.~\cite{bendada2023scalable}. Pengujian ablasi membandingkan dua konfigurasi identik pada seluruh 540 \textit{batch run} dengan \textit{seed}, korpus DEAM, jumlah kandidat $k$, dan bobot jarak KNN yang sama:
+Untuk membuktikan bahwa perbaikan kelancaran transisi ($\mathcal{S}$) dan penurunan akumulasi penalti ($\mathcal{CBJC}$) berasal secara kausal dari komponen penyelarasan trajektori dinamis, penelitian ini menerapkan uji ablasi terkontrol (\textit{ablation study}) sebagaimana diformalkan oleh Meyes et al.~\cite{meyes2019ablation} dan dipraktikkan pada arsitektur \textit{playlist continuation} dua tahap oleh Bendada et al.~\cite{bendada2023scalable}. Pengujian ablasi membandingkan dua konfigurasi identik pada seluruh 540 \textit{batch run} dengan \textit{seed}, korpus DEAM, dan himpunan kandidat Tahap~1 yang sama ($K = 20$):
 \begin{enumerate}[leftmargin=*,nosep]
-  \item \textbf{Konfigurasi \textit{Trajectory Filter OFF} ($\lambda_{\mathrm{traj}} = 0$, ekuivalen dengan $w_{\mathrm{traj}} = w_{\mathrm{bjc}} = 0$ dan $w_{\mathrm{audio}} = 1{,}0$):} Tahap kedua hanya mempertahankan penyaringan kemiripan akustik model acuan tanpa memperhitungkan arah vektor trajektori internal dan penalti \textit{Boundary Jump Cost}.
-  \item \textbf{Konfigurasi \textit{Trajectory Filter ON} ($\lambda_{\mathrm{traj}} > 0$, yaitu $w_{\mathrm{traj}} > 0$ atau $w_{\mathrm{bjc}} > 0$):} \textit{Pipeline} lengkap dengan penyelarasan vektor \textit{outro-intro} serta penalti $\mathcal{BJC}$.
+  \item \textbf{Konfigurasi \textit{Trajectory Filter OFF} (\texttt{trajectory\_filter=False}, mode \texttt{gaur\_vector}):} Tahap kedua menggunakan selektor vektor langkah model acuan Gaur dan Donnelly~\cite{gaur2023mooddynamic} (\texttt{stage2\_mode="gaur\_vector"}, metrik \textit{cosine}) yang membandingkan vektor perubahan akustik kandidat $(\mathbf{a}_{\mathrm{cand}} - \mathbf{a}_{\mathrm{last}})$ terhadap vektor langkah target $(\mathbf{a}_{\mathrm{dest}} - \mathbf{a}_{\mathrm{last}}) / (M - j)$, tanpa penyelarasan arah trajektori $\mathrm{Sim}_{\mathrm{traj}}$ dan tanpa penalti $\mathcal{BJC}$. Konfigurasi ini berbeda dari sekadar menyetel $w_{\mathrm{traj}} = w_{\mathrm{bjc}} = 0$ dan $w_{\mathrm{audio}} = 1{,}0$ pada Persamaan~\eqref{eq:score}, karena Persamaan~\eqref{eq:score} menghitung kesamaan kosinus langsung terhadap $\mathbf{a}_{\mathrm{last}}$ (mode \texttt{static\_last}). Sebagai catatan perbandingan, metrik \textit{cosine} dipertahankan agar sepadan dengan suku akustik model usulan; default metrik \textit{baseline} murni pada \texttt{TwoStagePlaylistGenerator} adalah \textit{euclidean}.
+  \item \textbf{Konfigurasi \textit{Trajectory Filter ON} (\texttt{trajectory\_filter=True}, $w_{\mathrm{traj}} > 0$ atau $w_{\mathrm{bjc}} > 0$):} \textit{Pipeline} lengkap berbasis Persamaan~\eqref{eq:score} dengan penyelarasan vektor \textit{outro-intro} serta penalti $\mathcal{BJC}$.
 \end{enumerate}
 Selisih skor $\mathcal{S}$, $\mathcal{E}$, dan $\mathcal{CBJC}$ antara kedua konfigurasi diuji signifikansinya menggunakan \textit{Wilcoxon Signed-Rank Test} ($\alpha = 0{,}05$) guna mengisolasi kontribusi riil modul trajektori terhadap kinerja keseluruhan sistem.
 

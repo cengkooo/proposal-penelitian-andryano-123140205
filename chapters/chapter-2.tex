@@ -30,7 +30,7 @@ Sistem temu kembali musik mengandalkan ekstraksi deskriptor akustik untuk menila
 Perkembangan mutakhir sistem temu kembali audio melahirkan model fondasi berbasis pembelajaran swa-supervisi (\textit{self-supervised learning}) berskala besar, seperti MERT~\cite{li2024mert} dan adaptasi HuBERT musik~\cite{sun2025feature}, sebagaimana turut dirangkum dalam survei pengenalan emosi musik multimodal oleh Liyanarachchi et al.~\cite{liyanarachchi2025survey}. Model tersebut mampu menangkap ketergantungan harmoni jangka panjang. Pada sistem perekomendasi daftar putar berlatensi rendah, kombinasi fitur akustik Librosa terstandarisasi tetap unggul karena efisiensi komputasi serta keterjelasannya (\textit{explainable features}).
 
 \subsubsection*{2.1.4 Teori Transisi Halus dan Inersia Afektif}
-Dalam penyusunan urutan stimulus musikal berkesinambungan, transisi mendadak antarsegmen yang kontras memicu disonansi perseptual. Studi Wang et al.~\cite{wang2024remast} pada sistem penataan musik REMAST membuktikan bahwa pengoptimalan kecocokan emosi seketika tanpa mengendalikan laju perubahan antarsegmen selalu menghasilkan sentakan struktural (\textit{jarring boundary transition}). Secara konseptual, prinsip fusi inersia emosi REMAST (yang dalam naskah aslinya menguji tiga variasi pengkondisian: \textit{Median Emotion}, \textit{Emotion Concat}, dan \textit{Features Concat}) dapat diilustrasikan melalui formulasi adaptasi sederhana pada Persamaan~(2.1):
+Dalam penyusunan urutan stimulus musikal berkesinambungan, transisi mendadak antarsegmen yang kontras memicu disonansi perseptual. Studi Wang et al.~\cite{wang2024remast} pada sistem penataan musik REMAST membuktikan bahwa pengoptimalan kecocokan emosi seketika tanpa mengendalikan laju perubahan antarsegmen selalu menghasilkan sentakan struktural (\textit{jarring boundary transition}). Secara konseptual, prinsip fusi inersia emosi REMAST (yang dalam naskah aslinya menguji tiga variasi pengkondisian: \textit{Median Emotion}, \textit{Emotion Concat}, dan \textit{Features Concat}) dapat diilustrasikan melalui formulasi adaptasi sederhana pada Persamaan~\eqref{eq:remast-fusion}:
 \begin{equation}
   \mathbf{e}_{\mathrm{fused}, t} = \frac{\mathbf{e}_{\mathrm{music}, t-1} + \mathbf{e}_{\mathrm{target}, t}}{2}
   \label{eq:remast-fusion}
@@ -50,12 +50,12 @@ Model acuan Gaur dan Donnelly~\cite{gaur2023mooddynamic, gaur2024smooth} menggun
 \subbagian{2.2 Penelitian Terdahulu (State of the Art)}
 \phantomsection\addcontentsline{toc}{section}{2.2 Penelitian Terdahulu (State of the Art)}
 
-Perkembangan penelitian mengenai pembangkitan daftar putar dan analisis afektif musik dirangkum pada Tabel~2.1. Pengurutan disusun secara kronologis dan tematik untuk memperlihatkan evolusi metode dari pemetaan statis menuju optimasi trajektori dinamis dan evaluasi perseptual.
+Perkembangan penelitian mengenai pembangkitan daftar putar dan analisis afektif musik dirangkum pada Tabel~\ref{tab:2.1}. Pengurutan disusun secara kronologis dan tematik untuk memperlihatkan evolusi metode dari pemetaan statis menuju optimasi trajektori dinamis dan evaluasi perseptual.
 
 \begin{center}
 \refstepcounter{table}\label{tab:2.1}
-{\bfseries Tabel 2.1 Perbandingan Penelitian Terdahulu}\par
-\addcontentsline{lot}{table}{\protect\numberline{2.1}Perbandingan Penelitian Terdahulu}
+{\bfseries Tabel \thetable\ Perbandingan Penelitian Terdahulu}\par
+\addcontentsline{lot}{table}{\protect\numberline{\thetable}Perbandingan Penelitian Terdahulu}
 \end{center}
 \vspace{-4pt}
 \begingroup\singlespacing\fontsize{9}{11}\selectfont
@@ -81,13 +81,14 @@ Wen et al. (2026)~\cite{wen2025leakage} & Audit kebocoran data pada peramalan \t
 Schweiger et al. (2025)~\cite{schweiger2025impact} & Analisis korelasi dan inferensi kausal pada Spotify \textit{Million Playlist Dataset} (MPD). & Memformalkan koherensi sekuensial 11 fitur; panjang daftar putar menaikkan koherensi, sedangkan suntingan dan popularitas menurunkannya. & Kajian analitis retrospektif tanpa algoritma optimasi lintasan emosi eksplisit dan tanpa data \textit{skip rate}. \\\hline
 Penelitian Ini (2026) & \textit{Pipeline} 2 tahap (KNN dan penyelarasan trajektori) pada DEAM dengan evaluasi ganda. & Mengatasi \textit{The Boundary Jump Problem}; reduksi $\mathcal{S} \ge 15\%$ dan validasi persepsi manusia ($p < 0{,}05$). & Uji persepsi manusia terbatas pada klip transisi skala laboratorium ($N \ge 30$) berdurasi 30 detik. \\\hline
 \end{longtable}
+\addtocounter{table}{-1}
 \endgroup
 \vspace{-4pt}
 \noindent{\fontsize{10}{12}\selectfont\textit{Sumber: Sintesis tinjauan pustaka penelitian terdahulu (2026).}}\par
 \vspace{6pt}
 
 \subsubsection*{2.2.1 Sintesis Kesenjangan Riset}
-Berdasarkan pemetaan pada Tabel~2.1, kesenjangan penelitian dirumuskan ke dalam tiga lapis. Pada lapis pertama (celah teoretis dan desain model acuan), model Gaur dan Donnelly~\cite{gaur2023mooddynamic, gaur2024smooth} bertumpu pada dataset DMDD yang hanya menyediakan label statis tunggal per lagu, sehingga mengabaikan pergeseran afektif internal pada korpus DEAM~\cite{aljanaki2017developing} (18,76\% klip berpindah kuadran dengan rerata pergeseran Euclidean $\Delta = 0{,}1261$ dan rentang dinamis \textit{Arousal} hingga $0{,}5950$).
+Berdasarkan pemetaan pada Tabel~\ref{tab:2.1}, kesenjangan penelitian dirumuskan ke dalam tiga lapis. Pada lapis pertama (celah teoretis dan desain model acuan), model Gaur dan Donnelly~\cite{gaur2023mooddynamic, gaur2024smooth} bertumpu pada dataset DMDD yang hanya menyediakan label statis tunggal per lagu, sehingga mengabaikan pergeseran afektif internal pada korpus DEAM~\cite{aljanaki2017developing} (18,76\% klip berpindah kuadran dengan rerata pergeseran Euclidean $\Delta = 0{,}1261$ dan rentang dinamis \textit{Arousal} hingga $0{,}5950$).
 
 Pada lapis kedua (celah metodologis dan evaluasi), penelitian REMAST~\cite{wang2024remast} telah membuktikan efektivitas peredaman lonjakan transisi menggunakan inersia emosi pada komposisi simbolik MIDI generatif, namun belum pernah diadaptasi untuk kurasi rekaman audio utuh. Di samping itu, temuan Daikoku et al.~\cite{daikoku2022agreement} ($r < 0{,}2$) menunjukkan bahwa evaluasi komputasional murni belum memadai untuk mewakili persepsi pendengar.
 

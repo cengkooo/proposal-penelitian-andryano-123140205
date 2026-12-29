@@ -29,6 +29,10 @@
 \usepackage{polyglossia}
 \setdefaultlanguage{english}
 \setotherlanguage{bahasa}
+\gappto\captionsenglish{%
+  \renewcommand{\figurename}{Gambar}%
+  \renewcommand{\tablename}{Tabel}%
+}
 
 % ---------- Kontrol Spasi, Indentasi & Paragraf ----------
 \usepackage{setspace}      % Spasi baris 1,5 default naskah
@@ -144,14 +148,25 @@
   \renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0pt}%
 }
 
-% Perintah transisi bab & bagian
-\newcommand{\babbaru}[2]{%
+% Perintah transisi bab bernomor (\babbaru) & bagian tanpa nomor bab (\babbaru*)
+\makeatletter
+\newcommand{\babbaru}{\@ifstar{\@babbarustar}{\@babbarunom}}
+\newcommand{\@babbarunom}[2]{%
+  \clearpage
+  \thispagestyle{plain}%
+  \refstepcounter{chapter}%
+  \addcontentsline{toc}{chapter}{#1}%
+  \judulbagian{#1}%
+  #2%
+}
+\newcommand{\@babbarustar}[2]{%
   \clearpage
   \thispagestyle{plain}%
   \phantomsection\addcontentsline{toc}{chapter}{#1}%
   \judulbagian{#1}%
   #2%
 }
+\makeatother
 
 \newcommand{\bagiandepan}[1]{%
   \clearpage
