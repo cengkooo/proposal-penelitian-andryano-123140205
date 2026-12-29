@@ -1,35 +1,92 @@
-\babbaru{BAB I PENDAHULUAN}{%
-\petunjuk{Argumentasi ilmiah yang melatarbelakangi penelitian, arah penelitian, dan batasannya (Pedoman TA 7.1).}{\statusdua{\WAJIB}{\WAJIBF}}
-}
+\babbaru{BAB I PENDAHULUAN}{}
 \enlargethispage{25pt}
 
 \subbagian{1.1 Latar Belakang}
 \phantomsection\addcontentsline{toc}{section}{1.1 Latar Belakang}
-\petunjuk{Mulai dari masalah umum di bidang Teknik Informatika lalu mengerucut ke masalah spesifik. Tunjukkan kesenjangan antara kondisi yang diharapkan dan kondisi aktual. Wajib didukung data empiris dan rujukan terkini ($\le$5 tahun).}{}
-\noindent\placeholder{[Tulis uraian dalam bentuk paragraf.]}\par
+
+Platform penyiaran musik digital (\textit{music streaming services}) seperti Spotify, Apple Music, dan Deezer kini mendominasi industri musik global dengan pangsa pendapatan mencapai 69,0\% (US\$20,4 miliar dari total US\$29,6 miliar)~\cite{ifpi2025global}, serta telah menggeser pola konsumsi musik ke arah daftar putar (\textit{playlist}) otomatis yang dikurasi sesuai konteks dan aktivitas pendengar~\cite{bontempelli2022flowmoods, schweiger2025impact}. Dalam kajian sistem temu kembali informasi musik (\textit{Music Information Retrieval} / MIR), sebagian besar sistem rekomendasi konvensional masih bertumpu pada penyaringan kolaboratif (\textit{collaborative filtering}) dan pencocokan kemiripan statis yang memperlakukan preferensi pengguna secara terpisah per lagu. Pendekatan tersebut belum memperhitungkan kesinambungan alur emosional di sepanjang sesi mendengarkan.
+
+Kebutuhan pendengar modern bergeser ke arah daftar putar berbasis konteks dan aktivitas, seperti belajar, berolahraga, meditasi, dan tidur, yang menuntut perubahan suasana hati (\textit{mood}) mengikuti lintasan afektif terkontrol (\textit{mood arc}). Layanan penyiaran komersial merespons kebutuhan ini melalui fitur \textit{Flow Moods} pada Deezer~\cite{bontempelli2022flowmoods} serta pengembangan model sekuensial berbasis pembelajaran penguatan (\textit{reinforcement learning})~\cite{tomasi2023automatic}. Studi empiris berskala besar oleh Schweiger et al.~\cite{schweiger2025impact} pada Spotify \textit{Million Playlist Dataset} (MPD) memformalkan pengukuran koherensi sekuensial (\textit{sequential transition coherence}) berdasarkan urutan trek berturutan pada sepuluh fitur audio (termasuk \textit{valence} dan \textit{energy}) serta satu fitur metadata artis. Temuan tersebut membuktikan bahwa karakteristik kurasi seperti panjang daftar putar, jumlah suntingan, dan popularitas trek memengaruhi kehalusan transisi secara kausal; daftar putar yang lebih panjang cenderung lebih koheren, sedangkan daftar putar yang sering disunting atau didominasi lagu populer menunjukkan penurunan koherensi. Sementara itu, analisis perilaku lewati trek (\textit{skipping behavior}) oleh Montecchio et al.~\cite{montecchio2020skipping} menegaskan bahwa keputusan pendengar untuk melewati sebuah lagu berkaitan erat dengan struktur temporal dan dinamika segmen di dalam musik.
+
+Penyusunan daftar putar berbasis kurva emosi telah dirintis sejak prototipe MOODetector~\cite{cardoso2011moodetector} melalui pemetaan lagu ke dalam ruang afektif dua dimensi \textit{Valence-Arousal} pada model sirkumpleks Russell~\cite{russell1980circumplex}. Model dimensional ini memiliki landasan komputasional yang kuat. Penelitian mutakhir oleh Belaref et al.~\cite{belaref2024datadriven} melalui dekode berbasis data (\textit{data-driven decoding}) menunjukkan bahwa representasi laten jaringan saraf tiruan modern (\textit{Transformer embeddings}) merekonstruksi struktur sirkumpleks Russell tanpa ketidaksesuaian siklik (\textit{zero cyclic mismatches}) pada fusi audio-teks wicara untuk delapan emosi primer (\textit{Task 1}). Pada pengujian pengelompokan istilah emosi halus berbasis teks RoBERTa dan frasa sintetis LLM (\textit{Task 2}), sebanyak 21 dari 28 konsep emosi (75\%) terpetakan dalam deviasi sudut presisi ($\Delta \theta < 30^\circ$) terhadap posisi rujukan manusia Russell. Meskipun evaluasi tersebut masih bertumpu pada domain wicara dan teks (belum diuji pada musik polifonik penuh), temuan tersebut memperkuat validitas ruang \textit{Valence-Arousal} sebagai geometri representasi komputasional untuk pemodelan afektif.
+
+Penelitian acuan oleh Gaur dan Donnelly~\cite{gaur2023mooddynamic, gaur2024smooth} mengusulkan algoritma pembangkitan daftar putar \textit{mood-arc} dua tahap. Tahap pertama menggunakan \textit{K-Nearest Neighbors} (KNN) untuk menginterpolasi dan mengambil kandidat lagu di sekitar titik acuan (\textit{waypoint}) lintasan emosi, lalu tahap kedua menyaring kandidat berdasarkan kemiripan fitur akustik. Model tersebut diuji pada dataset DMDD~\cite{delbouys2018mood} dan menjadi rujukan utama pengukuran metrik kelurusan lintasan (\textit{Linearity Smoothness} berbasis korelasi Pearson) serta keseragaman (\textit{Evenness Index}).
+
+Meskipun model Gaur dan Donnelly~\cite{gaur2023mooddynamic, gaur2024smooth} menghasilkan penelusuran kandidat yang terarah, pendekatan tersebut memiliki kelemahan struktural berupa pencocokan titik statis (\textit{static-point matching}). Pada dataset DMDD, setiap lagu direpresentasikan oleh satu nilai rata-rata skalar \textit{Valence} dan \textit{Arousal} ($\bar{v}, \bar{a}$) untuk keseluruhan durasi audio. Representasi statis ini mengasumsikan suasana hati lagu bersifat konstan dari awal hingga akhir. Penelitian Wang et al.~\cite{wang2024remast} pada sistem penataan musik afektif REMAST membuktikan bahwa pencocokan emosi seketika tanpa memperhitungkan inersia dan kontinuitas transisi antarsegmen memicu fragmentasi dan sentakan struktural yang merusak koherensi dengar. Studi Pyrovolakis et al.~\cite{pyrovolakis2022multimodal} juga mengilustrasikan praktik agregasi konvensional pada klasifikasi \textit{mood} lagu di dataset MoodyLyrics (empat kelas diskrit), yaitu merata-ratakan prediksi segmen audio berdurasi 10 detik melalui \textit{arithmetic mean} menjadi satu prediksi tunggal per lagu sehingga variasi emosi antarsegmen tidak lagi terekam pada representasi akhir. Analisis empiris mandiri terhadap anotasi dinamis 2~Hz pada seluruh 1.802 klip musik korpus DEAM (\textit{Database for Emotion Analysis in Music})~\cite{aljanaki2017developing} pada segmen stabil detik ke-15,0 hingga detik ke-44,5 (60 \textit{timestamp}, tanpa nilai kosong) menunjukkan bahwa 338 dari 1.802 klip (18,76\%) berpindah kuadran emosi antara awal dan akhir segmen stabil, dengan jarak pergeseran Euclidean rata-rata $\Delta = 0{,}1261$ (median $0{,}1039$; maksimum $0{,}6004$) dan rentang dinamis intra-lagu \textit{Arousal} mencapai $0{,}5950$ (serta \textit{Valence} mencapai $0{,}5070$).
+
+Ketiadaan representasi dinamika internal memicu kegagalan perseptual yang disebut \textit{The Boundary Jump Problem}, yaitu diskontinuitas emosi tajam ketika bagian penutup (\textit{outro}) lagu $i$ bersambung langsung dengan bagian pembuka (\textit{intro}) lagu $i+1$, meskipun kedua lagu memiliki nilai rata-rata statis yang berdekatan. Kondisi tersebut menyebabkan daftar putar yang tampak halus pada tingkat rata-rata trek tetap memicu sentakan emosi kasar saat didengarkan secara berurutan. Hasil replikasi awal model Gaur dan Donnelly pada 540 pengujian beruntun (\textit{batch run}) di enam rute diagnostik korpus DEAM menunjukkan bahwa skor \textit{Linearity Smoothness} berbasis korelasi Pearson ($|\rho|$) yang sangat tinggi ($0{,}9894$ pada metrik Cosine dan $0{,}9916$ pada Euclidean) terutama muncul pada rute diagonal buatan (Q3 ke Q1). Sebaliknya, pada rute lintas kuadran non-diagonal seperti Q1 ke Q4, rata-rata korelasi kelurusan turun ke rentang $0{,}6720$ (Euclidean) hingga $0{,}7011$ (Cosine), sedangkan pada Q1 ke Q2 berada di rentang $0{,}6930$ hingga $0{,}7082$. Selain itu, metrik korelasi titik statis tersebut tidak mengukur jarak lompatan emosi antara \textit{outro-intro}.
+
+Kelemahan tersebut diperparah oleh ketiadaan validasi perseptual pendengar manusia pada penelitian terdahulu. Evaluasi MIR berbasis metrik komputasional murni tidak selalu sejalan dengan pengalaman mendengar nyata. Studi Daikoku et al.~\cite{daikoku2022agreement} menemukan bahwa korelasi antara estimasi kemiripan audio otomatis MIR dan penilaian \textit{ground-truth} persepsi manusia justru tergolong lemah ($r < 0{,}2$), meskipun kesepakatan antarpenilai manusia pada sampel global tersebut lebih tinggi (rerata \textit{Cohen's Kappa} $= 0{,}29$; rentang $0{,}41$ hingga $0{,}60$ tergolong kesepakatan moderat). Bahkan studi \textit{mood} lagu pop lintas budaya oleh Lee et al.~\cite{lee2021crosscultural} (yang turut dirujuk dalam publikasi tersebut) hanya mencapai korelasi $r = 0{,}49$ hingga $0{,}63$. Penurunan matematis pada jarak lompatan batas (\textit{Boundary Smoothness}) dengan demikian belum cukup menjamin kenyamanan transisi di telinga pendengar. Pembuktian efektivitas algoritma \textit{mood-arc} menuntut kerangka evaluasi ganda (\textit{Dual Evaluation Framework}) yang memadukan pengujian komputasional berskala besar dengan pengujian psikoakustik terhadap pendengar manusia.
+
+Belum ada studi yang menguji apakah pemanfaatan trajektori dinamis \textit{mood} internal lagu menghasilkan transisi daftar putar \textit{mood-arc} yang lebih koheren dibandingkan pendekatan \textit{static-point matching}, sekaligus mengukur dampaknya terhadap kenyamanan dengar manusia. Penelitian ini mengusulkan pengembangan \textit{pipeline} pembangkitan daftar putar \textit{mood-arc} dua tahap berbasis \textit{Dynamic Mood Trajectory Alignment} pada korpus DEAM dengan kerangka evaluasi ganda yang menggabungkan metrik komputasional GPU dan pengujian persepsi subjektif (\textit{user listening study}).
 
 \subbagian{1.2 Rumusan Masalah}
 \phantomsection\addcontentsline{toc}{section}{1.2 Rumusan Masalah}
-\petunjuk{Pertanyaan penelitian yang jelas, spesifik, terukur, dan dapat dijawab dengan metode ilmiah. Contoh: Bagaimana kinerja algoritma X dibandingkan Y pada dataset Z dalam hal akurasi dan waktu eksekusi?}{}
-\noindent\placeholder{1. [………]   2. [………]}\par
+
+Berdasarkan latar belakang yang telah diuraikan, rumusan masalah dalam penelitian ini disusun sebagai berikut:
+\begin{enumerate}[leftmargin=*,nosep]
+  \item Bagaimana merancang dan mengimplementasikan arsitektur \textit{pipeline} pembangkitan daftar putar \textit{mood-arc} dua tahap pada korpus DEAM yang memadukan penelusuran kandidat KNN dengan penyaringan ulang berbasis kemiripan akustik, penyelarasan vektor trajektori dinamis, dan penalti lompatan batas (\textit{Boundary Jump Cost})?
+  \item Bagaimana kinerja kelancaran transisi (\textit{Boundary Smoothness}), keseragaman sebaran (\textit{Evenness Index}), dan akumulasi penalti lompatan batas model usulan dibandingkan dengan model acuan \textit{static-point matching} pada pengujian empat rute resmi (diagonal maupun lintas kuadran), serta bagaimana isolasi kontribusi komponen penyelarasan trajektori melalui uji ablasi?
+  \item Bagaimana tingkat penerimaan perseptual pendengar (\textit{perceived smoothness}, \textit{acoustic continuity}, dan \textit{emotional naturalness}) terhadap transisi antarlagu yang dihasilkan model usulan, serta seberapa kuat korelasinya dengan metrik komputasional objektif?
+\end{enumerate}
 
 \subbagian{1.3 Tujuan Penelitian}
 \phantomsection\addcontentsline{toc}{section}{1.3 Tujuan Penelitian}
-\petunjuk{Satu tujuan untuk setiap rumusan masalah; gunakan kata kerja operasional (menganalisis, merancang, membandingkan, mengevaluasi). Cantumkan indikator keberhasilan. Uraikan tujuan dan indikator keberhasilan untuk setiap rumusan masalah.}{}
-\noindent\placeholder{[Tulis uraian dalam bentuk paragraf.]}\par
+
+Tujuan yang dicapai melalui penelitian ini meliputi:
+\begin{enumerate}[leftmargin=*,nosep]
+  \item Merancang dan mengimplementasikan arsitektur \textit{pipeline} komputasional dua tahap berbasis \textit{KNN candidate retrieval}, ekstraksi vektor trajektori internal lagu, dan penalti \textit{Boundary Jump Cost} pada korpus audio DEAM, dengan indikator keberhasilan berupa modul kode Python berbasis PyTorch yang mengeksekusi penelusuran daftar putar secara deterministik dan dapat direproduksi.
+  \item Mengevaluasi performa kelancaran transisi, keseragaman sebaran, dan akumulasi penalti lompatan batas ($\mathcal{CBJC}$) model usulan terhadap model acuan \textit{static-point matching}, serta mengisolasi kontribusi penyelarasan trajektori melalui uji ablasi pada pengujian komparatif 540 \textit{batch run} di empat rute resmi (Q3 ke Q1, Q1 ke Q4, Q4 ke Q1, dan Q2 ke Q4). Indikator keberhasilan ditetapkan berupa penurunan nilai jarak lompatan batas (\textit{Boundary Smoothness}) dan $\mathcal{CBJC}$ yang signifikan berdasarkan uji statistik non-parametrik \textit{Wilcoxon Signed-Rank Test}~\cite{wilcoxon1945individual} ($p < 0{,}05$) dengan target operasional awal reduksi minimal 15\% tanpa menurunkan \textit{Evenness Index}.
+  \item Mengukur dan memvalidasi tingkat penerimaan perseptual pendengar melalui pengujian \textit{Blind A/B Listening Test} skala laboratorium terhadap minimal 30 responden manusia menggunakan stimulus sambungan transisi 30 detik dan kuesioner skala Likert 5 poin, serta menganalisis korelasinya terhadap metrik objektif melalui korelasi peringkat Spearman. Indikator keberhasilan berupa skor preferensi model usulan yang lebih tinggi ($p < 0{,}05$ pada uji Wilcoxon berpasangan), korelasi Spearman yang signifikan ($p < 0{,}05$), dan reliabilitas instrumen \textit{Cronbach's Alpha} minimal $0{,}70$.
+\end{enumerate}
 
 \subbagian{1.4 Batasan Penelitian}
 \phantomsection\addcontentsline{toc}{section}{1.4 Batasan Penelitian}
-\petunjuk{Jenis dan ukuran dataset, platform atau lingkungan eksperimen, metrik evaluasi, dan hal yang tidak dicakup.}{}
-\noindent\placeholder{[Tulis uraian dalam bentuk paragraf.]}\par
+
+Ruang lingkup dan batasan operasional penelitian ini ditetapkan sebagai berikut:
+\begin{enumerate}[leftmargin=*,nosep]
+  \item Dataset terbatas pada korpus audio terbuka DEAM yang mencakup 1.802 klip musik berdurasi 45 detik dengan anotasi emosi kontinu berfrekuensi 2~Hz.
+  \item Sesuai protokol resmi anotasi DEAM, 15 detik pertama dari setiap klip audio diabaikan sebagai fase adaptasi anotator, sehingga analisis dinamika internal bertumpu pada 30 detik segmen stabil (60 \textit{timestamp} per lagu).
+  \item Ruang koordinat afektif dibatasi pada model sirkumpleks dua dimensi ortogonal Russell yang mencakup dimensi \textit{Valence} dan \textit{Arousal} dalam rentang ternormalisasi $[-1{,}0, +1{,}0]$.
+  \item Pengujian persepsi manusia dirancang sebagai validasi subjektif komparatif skala laboratorium dengan melibatkan minimal 30 responden mahasiswa atau dewasa muda berusia 19 hingga 25 tahun yang merupakan pendengar aktif musik digital (minimal 1 jam per hari) yang memiliki fungsi pendengaran normal. Stimulus difokuskan pada klip sambungan transisi terisolasi berdurasi 30 detik (15 detik \textit{outro} lagu pertama disambung 15 detik \textit{intro} lagu kedua) untuk mencegah kelelahan pendengar dan bias preferensi genre.
+  \item Pelaksanaan pengujian pengguna mematuhi etika penelitian, prosedur persetujuan sadar (\textit{informed consent}), serta perlindungan data pribadi responden sesuai Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi~\cite{uu272022pdp}.
+  \item Algoritma penelusuran kandidat tahap pertama dibatasi pada KNN deterministik guna menjaga kesetaraan pembandingan terhadap model acuan \textit{static-point matching}.
+  \item Penelitian ini tidak mencakup perancangan atau pengembangan aplikasi dan tidak membahas implementasi sistem dalam skenario \textit{real-time}.
+\end{enumerate}
 
 \subbagian{1.5 Manfaat Penelitian}
 \phantomsection\addcontentsline{toc}{section}{1.5 Manfaat Penelitian}
-\petunjuk{Manfaat teoritis (keilmuan) dan praktis (aplikasi nyata), realistis dan selaras dengan luaran.}{}
-\noindent\placeholder{[Tulis uraian dalam bentuk paragraf.]}\par
+
+Penelitian ini memberikan kontribusi pada dua aspek utama:
+\begin{enumerate}[leftmargin=*,nosep]
+  \item Memperkaya kajian MIR dan psikoakustik komputasional melalui bukti empiris mengenai pemodelan audio sebagai trajektori temporal kontinu, serta memformalkan keterkaitan antara metrik matematis algoritmik dan persepsi kenyamanan afektif manusia.
+  \item Menyediakan rancangan arsitektur awal sistem perekomendasi daftar putar yang teruji secara komputasional pada korpus DEAM dan tervalidasi secara perseptual pada skala laboratorium, sehingga dapat menjadi acuan pengembangan lanjutan menuju layanan penyiaran musik digital.
+\end{enumerate}
+
 
 \subbagian{1.6 Sistematika Penulisan}
 \phantomsection\addcontentsline{toc}{section}{1.6 Sistematika Penulisan}
-\petunjuk{Satu paragraf pendek per bab yang merangkum isi Bab I sampai Bab V.}{}
-\noindent\placeholder{[Tulis uraian dalam bentuk paragraf.]}\par
+
+Laporan tugas akhir ini disusun dalam lima bab utama yang saling berkaitan dengan sistematika penulisan sebagai berikut:
+
+\subsubsection*{1.6.1 Bab I Pendahuluan}
+\phantomsection\addcontentsline{toc}{subsection}{1.6.1 Bab I Pendahuluan}
+Bab ini memuat latar belakang permasalahan, rumusan masalah, tujuan penelitian, batasan penelitian, manfaat penelitian, serta sistematika penulisan laporan.
+
+\subsubsection*{1.6.2 Bab II Tinjauan Pustaka}
+\phantomsection\addcontentsline{toc}{subsection}{1.6.2 Bab II Tinjauan Pustaka}
+Bab ini menguraikan landasan teori yang mendasari topik penelitian, kajian kritis terhadap penelitian terdahulu sebagai pembanding, serta kerangka pemikiran yang menghubungkan teori dengan rancangan solusi.
+
+\subsubsection*{1.6.3 Bab III Metodologi Penelitian}
+\phantomsection\addcontentsline{toc}{subsection}{1.6.3 Bab III Metodologi Penelitian}
+Bab ini menjabarkan tahapan alur penelitian, pengumpulan dan prapemrosesan data, perancangan sistem atau model, spesifikasi lingkungan eksperimen, serta metode pengujian dan evaluasi yang digunakan.
+
+\subsubsection*{1.6.4 Bab IV Hasil dan Pembahasan}
+\phantomsection\addcontentsline{toc}{subsection}{1.6.4 Bab IV Hasil dan Pembahasan}
+Bab ini menyajikan hasil pengujian yang diperoleh beserta analisis dan pembahasan mendalam mengenai kinerja solusi serta keterbatasannya.
+
+\subsubsection*{1.6.5 Bab V Kesimpulan dan Saran}
+\phantomsection\addcontentsline{toc}{subsection}{1.6.5 Bab V Kesimpulan dan Saran}
+Bab ini berisi kesimpulan yang menjawab rumusan masalah penelitian serta saran pengembangan untuk penelitian selanjutnya.
+
 \clearpage

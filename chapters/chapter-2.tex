@@ -1,40 +1,128 @@
-\babbaru{BAB II TINJAUAN PUSTAKA}{%
-\petunjuk{Analisis kritis terhadap literatur, bukan rangkuman sumber (Pedoman TA 7.2).}{\statusdua{\WAJIB}{\WAJIBF}}
-}
+\babbaru{BAB II TINJAUAN PUSTAKA}{}
 
 \subbagian{2.1 Landasan Teori}
 \phantomsection\addcontentsline{toc}{section}{2.1 Landasan Teori}
-\petunjuk{Konsep fundamental yang dipakai: definisi, prinsip kerja algoritma, arsitektur, paradigma. Proporsional dengan kebutuhan penelitian; tambahkan subbab 2.1.1, 2.1.2, dst. sesuai kebutuhan.}{}
 
-\placeholder{[Tulis uraian dalam bentuk paragraf.]}\par
+\subsubsection*{2.1.1 Model Emosi Musik Sirkumpleks Russell (1980) dan Revalidasi Modern}
+Kajian komputasi afektif musik bertumpu pada teori psikologi persepsi emosi. Russell~\cite{russell1980circumplex} mengusulkan \textit{Circumplex Model of Affect}, yang menyatakan bahwa respons afektif manusia terdistribusi dalam dua dimensi neurofisiologis independen yang kontinu:
+\begin{enumerate}[leftmargin=*,nosep]
+  \item \textit{Valence} (kesenangan atau kualitas afeksi), mengukur derajat kepositifan suasana hati dari kondisi sangat tidak menyenangkan (seperti sedih dan tertekan) hingga sangat menyenangkan (seperti gembira dan damai).
+  \item \textit{Arousal} (aktivasi atau intensitas fisiologis), mengukur tingkat ketergugahan energi motorik tubuh dari kondisi pasif (seperti mengantuk dan tenang) hingga kondisi berenergi tinggi (seperti waspada, bersemangat, dan tegang).
+\end{enumerate}
+
+Keunggulan model dimensional ini dibandingkan model kategorikal diskrit terletak pada sifatnya yang kontinu dan aljabar. Keadaan afektif dapat diekspresikan sebagai vektor koordinat Cartesian $\mathbf{p} = (v, a) \in [-1{,}0, +1{,}0]^2$, sehingga operasi kalkulus vektor, perhitungan jarak Euclidean, dan interpolasi lintasan dapat diterapkan langsung dalam perancangan kurva \textit{mood arc}.
+
+Meskipun diperkenalkan pada tahun 1980, model ini memiliki validitas komputasional kontemporer yang kuat. Penelitian Belaref et al.~\cite{belaref2024datadriven} melalui dekode berbasis data terhadap representasi laten jaringan saraf tiruan multimodal (RoBERTa dan wav2vec 2.0) menunjukkan bahwa fusi audio-teks pada dataset wicara berhasil merekonstruksi urutan sirkular delapan emosi primer Russell tanpa ketidaksesuaian siklik (\textit{zero cyclic mismatches}). Pada pengujian lanjutan menggunakan representasi teks RoBERTa-base dan frasa sintetis LLM (\textit{Task 2}), sebanyak 21 dari 28 istilah emosi granular (75\%) terpetakan dalam deviasi sudut $\Delta \theta < 30^\circ$ terhadap posisi rujukan manusia Russell. Sementara itu, Kang dan Herremans~\cite{kang2025unified} mengembangkan kerangka \textit{multitask learning} dan distilasi pengetahuan untuk menyatukan pelatihan model MER lintas dataset berlabel kategorikal (MTG-Jamendo) dan dimensional \textit{Valence-Arousal} (termasuk DEAM, PMEmo, dan EmoMusic) dengan menggabungkan \textit{embedding} MERT serta fitur harmoni akor dan nada dasar.
+
+\subsubsection*{2.1.2 Dinamika Temporal Emosi Musik dan Jeda Waktu Persepsi}
+Musik merupakan media temporal yang bergantung pada waktu (\textit{time-dependent medium}). Perubahan emosional di dalam musik memiliki asimetri yang khas. Mengacu pada meta-analisis 34 studi empiris (290 model) \textit{Music Emotion Recognition} (MER) oleh Eerola dan Anderson~\cite{eerola2026metaanalysis} serta audit peramalan \textit{arousal} dinamis oleh Wen et al.~\cite{wen2025leakage}, terdapat dua prinsip utama yang relevan dengan pemodelan trajektori.
+
+Pertama, dimensi \textit{Arousal} cenderung lebih konsisten diprediksi dari fitur akustik dibandingkan dimensi \textit{Valence}: pada 22 studi regresi yang dianalisis Eerola dan Anderson~\cite{eerola2026metaanalysis}, korelasi gabungan model terbaik mencapai $r = 0{,}809$ (95\% CI: $0{,}740$ hingga $0{,}860$; seluruh 102 model $r = 0{,}791$) untuk \textit{Arousal}, lebih tinggi dibandingkan rata-rata $r = 0{,}669$ untuk \textit{Valence} (tanpa studi \textit{outlier}: $r = 0{,}686$, 95\% CI: $0{,}635$ hingga $0{,}731$). Kedua, sinyal anotasi telemetri kontinu berfrekuensi 2~Hz (interval 500~ms) bersifat fluktuatif akibat respons mikro anotator dan perubahan lokal antarketukan. Oleh karena itu, penelitian ini menetapkan penyaringan perata bergerak (\textit{moving average smoothing filter}) dengan jendela 3 \textit{timestamp} (1,5 detik) sebagai pilihan desain prapemrosesan guna meredam derau sesaat tanpa mengaburkan trajektori makro lagu.
+
+\subsubsection*{2.1.3 Representasi Fitur Akustik Audio Tradisional dan Kontemporer}
+Sistem temu kembali musik mengandalkan ekstraksi deskriptor akustik untuk menilai kemiripan konten audio antarlagu~\cite{muller2021fundamentals, knees2016music, panda2023audio}. Fitur akustik konvensional yang diekstraksi melalui pustaka pemrosesan sinyal seperti Librosa mencakup tiga kelompok:
+\begin{enumerate}[leftmargin=*,nosep]
+  \item Fitur timbral dan tekstur spektral, meliputi \textit{Mel-Frequency Cepstral Coefficients} (MFCC), \textit{Spectral Centroid}, \textit{Spectral Rolloff}, dan \textit{Spectral Contrast} yang mengukur kecerahan serta warna suara instrumen.
+  \item Fitur ritmik dan energi, meliputi tempo (BPM), kekuatan ketukan (\textit{beat strength}), dan energi \textit{Root Mean Square} (RMS) yang berbanding lurus dengan dimensi \textit{Arousal}.
+  \item Fitur harmoni dan nada, meliputi \textit{Chroma Feature} dan \textit{Tonnetz} yang merefleksikan progresi tonalitas serta kunci lagu.
+\end{enumerate}
+
+Perkembangan mutakhir sistem temu kembali audio melahirkan model fondasi berbasis pembelajaran swa-supervisi (\textit{self-supervised learning}) berskala besar, seperti MERT~\cite{li2024mert} dan adaptasi HuBERT musik~\cite{sun2025feature}, sebagaimana turut dirangkum dalam survei pengenalan emosi musik multimodal oleh Liyanarachchi et al.~\cite{liyanarachchi2025survey}. Model tersebut mampu menangkap ketergantungan harmoni jangka panjang. Pada sistem perekomendasi daftar putar berlatensi rendah, kombinasi fitur akustik Librosa terstandarisasi tetap unggul karena efisiensi komputasi serta keterjelasannya (\textit{explainable features}).
+
+\subsubsection*{2.1.4 Teori Transisi Halus dan Inersia Afektif}
+Dalam penyusunan urutan stimulus musikal berkesinambungan, transisi mendadak antarsegmen yang kontras memicu disonansi perseptual. Studi Wang et al.~\cite{wang2024remast} pada sistem penataan musik REMAST membuktikan bahwa pengoptimalan kecocokan emosi seketika tanpa mengendalikan laju perubahan antarsegmen selalu menghasilkan sentakan struktural (\textit{jarring boundary transition}). Secara konseptual, prinsip fusi inersia emosi REMAST (yang dalam naskah aslinya menguji tiga variasi pengkondisian: \textit{Median Emotion}, \textit{Emotion Concat}, dan \textit{Features Concat}) dapat diilustrasikan melalui formulasi adaptasi sederhana pada Persamaan~(2.1):
+\begin{equation}
+  \mathbf{e}_{\mathrm{fused}, t} = \frac{\mathbf{e}_{\mathrm{music}, t-1} + \mathbf{e}_{\mathrm{target}, t}}{2}
+  \label{eq:remast-fusion}
+\end{equation}
+Penerapan sistem REMAST beserta mekanisme fusi inersia tersebut mereduksi ketidakselarasan entropi akor (\textit{Chord Entropy Coherence} / CEC) sebesar 50,6\% dibandingkan metode acuan TG-Muhamed, yaitu dari $7{,}51 \pm 0{,}66$ menjadi $3{,}71 \pm 0{,}31$, serta meraih skor kehalusan transisi subjektif (\textit{softness}) sebesar 3,79 dari 5,00 ($p < 0{,}03$). Prinsip inersia afektif ini mendasari aturan bahwa perpindahan antara dua trek rekaman berturutan wajib mengendalikan jarak perbatasan \textit{outro} ke \textit{intro}.
+
+\subsubsection*{2.1.5 Psikoakustik, Persepsi Transisi Musik, dan Evaluasi Pengguna}
+Sistem rekomendasi musik pada akhirnya bermuara pada kepuasan pendengar~\cite{ricci2022recommender, yang2011music}, di mana faktor individualitas dan subjektivitas persepsi emosi manusia turut memengaruhi tingkat kesepakatan antarpenilai~\cite{yang2007music}. Pendengaran manusia memiliki kepekaan psikoakustik tinggi terhadap diskontinuitas mendadak pada parameter energi, ritme, dan tekstur frekuensi di titik pergantian lagu. Studi empiris Daikoku et al.~\cite{daikoku2022agreement} pada sampel musik global menunjukkan bahwa korelasi antara metrik kemiripan audio otomatis MIR dan estimasi persepsi \textit{ground-truth} manusia justru lemah ($r < 0{,}2$), meskipun kesepakatan antarpenilai manusia pada dataset tersebut masih wajar (rerata \textit{Cohen's Kappa} $= 0{,}29$, dengan rentang $0{,}41$ hingga $0{,}60$ sebagai kategori moderat).
+
+Dua aspek utama mendasari perlunya pengujian persepsi pada transisi daftar putar. Pertama, keterbatasan metrik komputasional tunggal: Thom{\'e} et al.~\cite{thome2022musical} mengembangkan model kemiripan audio CNN swa-supervisi pada 40.000 trek (mAP genre $0{,}7095$, \textit{mood} $0{,}5087$, dan trek $0{,}8490$) serta menekankan bahwa evaluasi kemiripan musik tetap sulit dilakukan tanpa validasi manusia (meraih skor opini rata-rata $7{,}8/10$ dari wawancara lima produser video). Sejalan dengan itu, analisis empiris Schweiger et al.~\cite{schweiger2025impact} pada Spotify \textit{Million Playlist Dataset} (MPD) memformalkan koherensi sekuensial antartrek berturutan dan membuktikan bahwa atribut kurasi seperti panjang daftar putar, jumlah suntingan, dan popularitas lagu memengaruhi kelancaran urutan trek secara kausal. Kedua, metodologi pengujian dengar buta (\textit{blind A/B listening test}): untuk mengukur persepsi transisi secara objektif dan bebas dari bias genre atau artis, stimulus difokuskan pada klip sambungan terisolasi berdurasi 30 detik (15 detik penutup lagu $i$ disambung 15 detik pembuka lagu $i+1$). Instrumen kuesioner psikometri skala Likert 5 poin yang menilai kelancaran, kontinuitas energi, dan kealamian emosi diuji konsistensi internalnya melalui \textit{Cronbach's Alpha}~\cite{cronbach1951coefficient} ($\alpha \ge 0{,}70$).
+
+\subsubsection*{2.1.6 Pembangkitan Daftar Putar Berbasis Lintasan Emosi dan The Boundary Jump Problem}
+Pembangkitan daftar putar berbasis suasana hati menyusun barisan trek musik $P = [s_1, s_2, \dots, s_M]$ yang mengarahkan pendengar dari kondisi awal $P_{\mathrm{start}}$ menuju kondisi akhir $P_{\mathrm{target}}$ melalui serangkaian titik acuan perantara (\textit{waypoints}) $W = [\mathbf{w}_1, \dots, \mathbf{w}_M]$ pada ruang koordinat \textit{Valence-Arousal}.
+
+Model acuan Gaur dan Donnelly~\cite{gaur2023mooddynamic, gaur2024smooth} menggunakan pendekatan dua tahap: mengambil $K$ kandidat terdekat di sekitar titik acuan menggunakan KNN, lalu menyaring kandidat berdasarkan jarak fitur akustik pada dataset DMDD~\cite{delbouys2018mood}. Karena DMDD hanya menyediakan label rata-rata skalar statis ($\bar{v}, \bar{a}$), model tersebut mengabaikan dinamika internal lagu. Ketika lagu pertama yang berkarakter tenang di bagian akhir bersambung dengan lagu kedua yang berkarakter enerjik di bagian awal, muncul fenomena \textit{The Boundary Jump Problem}. Ketiadaan validasi dengar manusia pada penelitian terdahulu semakin memperlebar jarak antara skor matematis dan kenyamanan dengar nyata. Upaya terkini untuk menjembatani kesenjangan label lintas dataset melalui \textit{embedding} LLM~\cite{liu2024leveraging} maupun kendali manipulasi emosi musik secara visual interaktif~\cite{abdalla2024emotion} turut menunjukkan arah riset menuju pemodelan afektif yang lebih ekspresif dan berpusat pada pengguna.
 
 \subbagian{2.2 Penelitian Terdahulu (State of the Art)}
 \phantomsection\addcontentsline{toc}{section}{2.2 Penelitian Terdahulu (State of the Art)}
-\petunjuk{Bahas penelitian sebelumnya secara naratif dan kritis, lalu ringkas dalam tabel perbandingan seperti contoh Tabel 2.1 (pedoman 7.2.2). Tabel hanya ringkasan; analisis tetap ditulis dalam paragraf.}{}
+
+Perkembangan penelitian mengenai pembangkitan daftar putar dan analisis afektif musik dirangkum pada Tabel~2.1. Pengurutan disusun secara kronologis dan tematik untuk memperlihatkan evolusi metode dari pemetaan statis menuju optimasi trajektori dinamis dan evaluasi perseptual.
 
 \begin{center}
 \refstepcounter{table}\label{tab:2.1}
 {\bfseries Tabel 2.1 Perbandingan Penelitian Terdahulu}\par
 \addcontentsline{lot}{table}{\protect\numberline{2.1}Perbandingan Penelitian Terdahulu}
 \end{center}
-\vspace{-6pt}
-\begingroup\singlespacing\noindent
-\begin{tabularx}{\textwidth}{|X|X|X|X|}
+\vspace{-4pt}
+\begingroup\singlespacing\fontsize{9}{11}\selectfont
+\begin{longtable}{|p{1.9cm}|p{2.3cm}|p{2.5cm}|p{2.5cm}|}
 \hline
-\rowcolor{shadeheader}\centering\textbf{Peneliti (tahun)} & \centering\textbf{Metode dan dataset} & \centering\textbf{Hasil utama} & \centering\arraybackslash\textbf{Keterbatasan} \\\hline
-\rule{0pt}{18pt} & & & \\\hline
-\rule{0pt}{18pt} & & & \\\hline
-\rule{0pt}{18pt} & & & \\\hline
-\rule{0pt}{18pt} & & & \\\hline
-\end{tabularx}
+\rowcolor{shadeheader}\centering\textbf{Peneliti (Tahun)} & \centering\textbf{Metode dan Dataset} & \centering\textbf{Hasil Utama} & \centering\arraybackslash\textbf{Keterbatasan} \\\hline
+\endfirsthead
+\hline
+\rowcolor{shadeheader}\centering\textbf{Peneliti (Tahun)} & \centering\textbf{Metode dan Dataset} & \centering\textbf{Hasil Utama} & \centering\arraybackslash\textbf{Keterbatasan} \\\hline
+\endhead
+Cardoso et al. (2011)~\cite{cardoso2011moodetector} & Prototipe MOODetector berbasis antarmuka ruang Thayer 2D; dataset 194 klip musik (25~s). & Penarikan garis lintasan \textit{mood} secara interaktif untuk mengambil lagu sesuai kurva. & Tidak memiliki metrik evaluasi kehalusan formal; dataset kecil dan mengabaikan transisi sekuensial. \\\hline
+Aljanaki et al. (2017)~\cite{aljanaki2017developing} & Anotasi kontinu frekuensi 2~Hz pada 1.802 klip musik (45~s); dataset DEAM. & Menghasilkan standar emas korpus MIR dengan anotasi deret waktu \textit{Valence-Arousal}. & Hanya menyediakan korpus dan model regresi ekstraksi; tidak merancang algoritma daftar putar. \\\hline
+Delbouys et al. (2018)~\cite{delbouys2018mood} & Fusi multimodal \textit{deep learning} audio dan lirik pada dataset DMDD (18.644 lagu). & Peningkatan akurasi estimasi \textit{Valence-Arousal} global melalui fitur multimodal. & Anotasi hanya berupa satu nilai rata-rata statis per lagu tanpa informasi pergeseran internal. \\\hline
+Gaur \& Donnelly (2023)~\cite{gaur2023mooddynamic} & \textit{Two-Stage Pipeline}: interpolasi titik acuan KNN dan penyaringan akustik pada DMDD. & Algoritma pembangkitan daftar putar \textit{mood-arc} terarah dengan metrik \textit{Smoothness} dan \textit{Evenness}. & Pencocokan titik statis mengabaikan dinamika intra-lagu dan tidak menyertakan uji dengar manusia. \\\hline
+Gaur \& Donnelly (2024)~\cite{gaur2024smooth} & Formalisasi metrik matematis \textit{Smoothness Index} ($\mathcal{S}$) dan \textit{Evenness Index} ($\mathcal{E}$). & Menyediakan landasan metrik terstandarisasi untuk mengukur kehalusan transisi antartrek. & Pengujian berbasis representasi statis; skor tinggi pada rute diagonal merupakan artefak rute buatan. \\\hline
+Bontempelli et al. (2022)~\cite{bontempelli2022flowmoods} & Sistem rekomendasi industri \textit{Flow Moods} pada platform Deezer berbasis radio afektif. & Pengelompokan katalog jutaan lagu ke dalam kuadran emosi berskala komersial. & Daftar putar terkunci pada satu kategori suasana hati tunggal; belum mendukung lintasan dinamis kontinu. \\\hline
+Tomasi et al. (2023)~\cite{tomasi2023automatic} & Pembelajaran penguatan (RL) untuk kelanjutan daftar putar sekuensial pada katalog Spotify. & Agen RL mampu mengoptimalkan urutan trek sekuensial berdasarkan koherensi urutan. & Biaya pelatihan komputasi tinggi dan sulit diinterpretasikan; tidak mengikuti kurva koordinat emosi eksplisit. \\\hline
+Thom{\'e} et al. (2022)~\cite{thome2022musical} & CNN swa-supervisi berbasis \textit{triplet loss} pada 40.000 trek audio untuk pencarian kemiripan. & Mencapai mAP genre 0,7095, \textit{mood} 0,5087, trek 0,8490, dan skor MOS 7,8/10 dari lima produser video. & Berfokus pada pencarian segmen mirip bagi produksi video; tidak merancang urutan daftar putar \textit{mood-arc}. \\\hline
+Daikoku et al. (2022)~\cite{daikoku2022agreement} & Analisis keselarasan metrik kemiripan otomatis MIR terhadap penilaian perseptual 62 partisipan. & Korelasi metrik otomatis MIR terhadap \textit{ground-truth} manusia lemah ($r < 0{,}2$); kesepakatan antarmanusia moderat/wajar (rerata Kappa $= 0{,}29$). & Tidak merancang algoritma optimasi rute daftar putar; sebatas kajian korelasi komparatif pada sampel musik tradisional global. \\\hline
+Belaref et al. (2026)~\cite{belaref2024datadriven} & Dekode berbasis data model sirkumpleks Russell (\textit{Task 1}: RoBERTa+wav2vec 2.0; \textit{Task 2}: RoBERTa-base+frasa LLM). & Urutan sirkular primer tanpa ketidaksesuaian siklik (\textit{Task 1}) dan 75\% (21/28) istilah emosi dalam $\Delta\theta < 30^\circ$ (\textit{Task 2}). & Evaluasi terbatas pada wicara dan frasa teks sintetis LLM; belum diuji pada musik polifonik penuh. \\\hline
+Wang et al. (2024)~\cite{wang2024remast} & Model REMAST: fusi inersia emosi dan koreksi trajektori pada musik simbolik. & Mereduksi CEC 50,6\% dibanding baseline TG-Muhamed ($7{,}51 \to 3{,}71$) dan meraih skor \textit{softness} 3,79/5,00 ($p < 0{,}03$). & Diterapkan pada sintesis musik simbolik MIDI generatif; tidak langsung berlaku pada trek rekaman audio utuh. \\\hline
+Wen et al. (2026)~\cite{wen2025leakage} & Audit kebocoran data pada peramalan \textit{arousal} dinamis (PMEmo dan 1.494 lagu DEAM). & Membuktikan \textit{full-song encoding} membocorkan konteks masa depan (selisih L2 relatif 0,350--0,445); menerapkan \textit{song-disjoint split}. & Berfokus pada peramalan inovasi \textit{arousal} jangka pendek; tidak merancang sistem rekomendasi daftar putar. \\\hline
+Schweiger et al. (2025)~\cite{schweiger2025impact} & Analisis korelasi dan inferensi kausal pada Spotify \textit{Million Playlist Dataset} (MPD). & Memformalkan koherensi sekuensial 11 fitur; panjang daftar putar menaikkan koherensi, sedangkan suntingan dan popularitas menurunkannya. & Kajian analitis retrospektif tanpa algoritma optimasi lintasan emosi eksplisit dan tanpa data \textit{skip rate}. \\\hline
+Penelitian Ini (2026) & \textit{Pipeline} 2 tahap (KNN dan penyelarasan trajektori) pada DEAM dengan evaluasi ganda. & Mengatasi \textit{The Boundary Jump Problem}; reduksi $\mathcal{S} \ge 15\%$ dan validasi persepsi manusia ($p < 0{,}05$). & Uji persepsi manusia terbatas pada klip transisi skala laboratorium ($N \ge 30$) berdurasi 30 detik. \\\hline
+\end{longtable}
 \endgroup
-\vspace{2pt}
+\vspace{-4pt}
+\noindent{\fontsize{10}{12}\selectfont\textit{Sumber: Sintesis tinjauan pustaka penelitian terdahulu (2026).}}\par
+\vspace{6pt}
 
-\noindent\placeholder{[Paragraf ringkasan kesenjangan: apa yang belum dijawab penelitian terdahulu dan bagaimana penelitian ini mengisinya]}\par
+\subsubsection*{2.2.1 Sintesis Kesenjangan Riset}
+Berdasarkan pemetaan pada Tabel~2.1, kesenjangan penelitian dirumuskan ke dalam tiga lapis. Pada lapis pertama (celah teoretis dan desain model acuan), model Gaur dan Donnelly~\cite{gaur2023mooddynamic, gaur2024smooth} bertumpu pada dataset DMDD yang hanya menyediakan label statis tunggal per lagu, sehingga mengabaikan pergeseran afektif internal pada korpus DEAM~\cite{aljanaki2017developing} (18,76\% klip berpindah kuadran dengan rerata pergeseran Euclidean $\Delta = 0{,}1261$ dan rentang dinamis \textit{Arousal} hingga $0{,}5950$).
+
+Pada lapis kedua (celah metodologis dan evaluasi), penelitian REMAST~\cite{wang2024remast} telah membuktikan efektivitas peredaman lonjakan transisi menggunakan inersia emosi pada komposisi simbolik MIDI generatif, namun belum pernah diadaptasi untuk kurasi rekaman audio utuh. Di samping itu, temuan Daikoku et al.~\cite{daikoku2022agreement} ($r < 0{,}2$) menunjukkan bahwa evaluasi komputasional murni belum memadai untuk mewakili persepsi pendengar.
+
+Pada lapis ketiga (posisi kebaruan), penelitian ini mengisi celah tersebut dengan mengintegrasikan prinsip transisi halus ke dalam representasi trajektori dinamis 2~Hz korpus DEAM melalui formulasi penalti \textit{Boundary Jump Cost}, lalu mengujinya melalui kerangka evaluasi ganda berupa simulasi komputasional GPU dan pengujian dengar manusia.
 
 \subbagian{2.3 Kerangka Pemikiran}
 \phantomsection\addcontentsline{toc}{section}{2.3 Kerangka Pemikiran}
-\petunjuk{Alur logika yang menjembatani teori dan metodologi; sisipkan diagram blok atau flowchart.}{}
 
-\noindent\placeholder{[Sisipkan diagram kerangka pemikiran]}\par
+Alur logika yang menjembatani kesenjangan literatur dengan perancangan metodologi penelitian disajikan pada Gambar~\ref{fig:kerangka-pemikiran}. Diagram tersebut memetakan keterkaitan antara keterbatasan model acuan, bukti empiris terkini, landasan teori, arsitektur solusi dua tahap, dan evaluasi ganda yang mengonfirmasi kualitas transisi secara algoritmik maupun perseptual.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  node distance=0.45cm,
+  box/.style={
+    rectangle, draw=black, line width=0.6pt, rounded corners=2pt,
+    text width=9.6cm, align=left, font=\fontsize{8.5}{10.5}\selectfont,
+    inner sep=5pt, fill=white
+  },
+  arrow/.style={->, >=stealth, line width=0.7pt}
+]
+\node[box] (masalah) {Kelemahan Struktural Model Acuan (Gaur \& Donnelly): pencocokan titik statis mengabaikan dinamika internal lagu (\textit{The Boundary Jump Problem}) dan evaluasi murni matematis tanpa validasi dengar manusia.};
+\node[box, below=of masalah] (bukti) {Bukti Empiris SOTA: 18,76\% klip DEAM berpindah kuadran ($\Delta = 0{,}1261$, rentang \textit{Arousal} maks. 0,5950); korelasi metrik MIR dan persepsi manusia lemah ($r < 0{,}2$); koherensi urutan krusial pada MPD Spotify; REMAST menekan CEC 50,6\% dibanding TG-Muhamed.};
+\node[box, below=of bukti] (teori) {Landasan Teoretis: ruang 2D \textit{Valence-Arousal} Russell terekonstruksi pada representasi Transformer (75\% istilah dalam $\Delta\theta < 30^\circ$ pada \textit{Task 2}); asimetri prediksi \textit{Arousal-Valence} ($r = 0{,}809$ vs $0{,}669$); inersia afektif dan peredaman derau 2~Hz.};
+\node[box, below=of teori] (solusi) {Solusi Usulan: \textit{Pipeline} Dua Tahap Berbasis \textit{Dynamic Mood Trajectory Alignment} pada Korpus DEAM (Tahap 1: KNN \textit{Waypoint Retrieval}; Tahap 2: \textit{Trajectory Alignment Reranker} dengan penalti \textit{Boundary Jump Cost}).};
+\node[box, below=of solusi] (eval) {Kerangka Evaluasi Ganda: (1) Evaluasi Objektif GPU 540 \textit{batch run} (\textit{Smoothness}, \textit{Evenness}, \textit{Boundary Jump Cost}, uji Wilcoxon); (2) Evaluasi Subjektif \textit{User Listening Study} (\textit{Blind A/B Test} 6 pasang klip 30 detik, $N \ge 30$, Likert 5 poin, uji Wilcoxon).};
+\node[box, below=of eval] (luaran) {Target Luaran: Sistem pembangkitan daftar putar \textit{mood-arc} yang halus secara algoritmik dan tervalidasi koheren oleh pendengaran manusia.};
+
+\draw[arrow] (masalah) -- (bukti);
+\draw[arrow] (bukti) -- (teori);
+\draw[arrow] (teori) -- (solusi);
+\draw[arrow] (solusi) -- (eval);
+\draw[arrow] (eval) -- (luaran);
+\end{tikzpicture}
+\caption{Kerangka Pemikiran Penelitian}
+\label{fig:kerangka-pemikiran}
+\end{figure}
 \clearpage

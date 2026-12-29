@@ -1,0 +1,73 @@
+{
+  "06_Eerola2026": {
+    "size_bytes": 1346903,
+    "new": 11,
+    "types": {
+      "Highlight": 9,
+      "Text": 2
+    },
+    "colors": {
+      "Biru": 2,
+      "Hijau": 4,
+      "Kuning": 1,
+      "Merah/pink": 1,
+      "Ungu": 1
+    }
+  },
+  "07_Li2024_MERT": {
+    "size_bytes": 791259,
+    "new": 7,
+    "types": {
+      "Highlight": 5,
+      "Text": 2
+    },
+    "colors": {
+      "Biru": 1,
+      "Kuning": 1,
+      "Hijau": 2,
+      "Merah/pink": 1
+    }
+  },
+  "09_Kang2025": {
+    "size_bytes": 460251,
+    "new": 7,
+    "types": {
+      "Highlight": 5,
+      "Text": 2
+    },
+    "colors": {
+      "Kuning": 1,
+      "Merah/pink": 1,
+      "Biru": 1,
+      "Hijau": 2
+    }
+  },
+  "12_Thome2022": {
+    "size_bytes": 215422,
+    "new": 5,
+    "types": {
+      "Highlight": 4,
+      "Text": 1
+    },
+    "colors": {
+      "Kuning": 1,
+      "Hijau": 1,
+      "Biru": 1,
+      "Merah/pink": 1
+    }
+  },
+  "23_Belaref2026": {
+    "size_bytes": 3362979,
+    "new": 8,
+    "types": {
+      "Highlight": 6,
+      "Text": 2
+    },
+    "colors": {
+      "Biru": 2,
+      "Kuning": 1,
+      "Merah/pink": 2,
+      "Hijau": 1
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "08_Wen2026": {
+    "size_bytes": 496936,
+    "new": 18,
+    "types": {
+      "Highlight": 16,
+      "Text": 2
+    },
+    "colors": {
+      "Biru": 5,
+      "Kuning": 2,
+      "Hijau": 5,
+      "Merah/pink": 3,
+      "Ungu": 1
+    }
+  },
+  "15_Schweiger2025": {
+    "size_bytes": 3124591,
+    "new": 14,
+    "types": {
+      "Highlight": 12,
+      "Text": 2
+    },
+    "colors": {
+      "Biru": 3,
+      "Merah/pink": 3,
+      "Kuning": 3,
+      "Hijau": 2,
+      "Ungu": 1
+    }
+  },
+  "01_Gaur2023": {
+    "size_bytes": 1191124,
+    "new": 21,
+    "types": {
+      "Highlight": 19,
+      "Text": 2
+    },
+    "colors": {
+      "Biru": 5,
+      "Kuning": 3,
+      "Hijau": 5,
+      "Merah/pink": 3,
+      "Ungu": 3
+    }
+  }
+}

@@ -28,9 +28,9 @@
 % ============================================================================
 \pagenumbering{roman}
 \setcounter{page}{2}
-\pagestyle{depan}0
+\pagestyle{depan}
 
-\0input{chapters/approval}       % Lembar Pengesahan
+\input{chapters/approval}       % Lembar Pengesahan
 \input{chapters/statement}      % Halaman Pernyataan Orisinalitas
 \input{chapters/ai-statement}   % Halaman Pernyataan Penggunaan AI (Lampiran 2 Pedoman TA)
 \input{chapters/instruction}    % Petunjuk Pengisian & Peta Kewajiban
@@ -94,12 +94,11 @@
 % ============================================================================
 % BAGIAN AKHIR (BACK MATTER) -- Daftar Pustaka & Lampiran
 % ============================================================================
-\babbaru{DAFTAR PUSTAKA}{%
-\petunjuk{Gaya IEEE, diurutkan sesuai urutan kemunculan. Minimal 15 sumber, minimal 70\% dari 3 tahun terakhir. Hanya pustaka yang disitasi; cantumkan DOI bila ada.}{\statusdua{\WAJIB}{\WAJIB}}
-}
+\babbaru{DAFTAR PUSTAKA}{}
 
-{\singlespacing\noindent
-\placeholder{[1] [Penulis], ``[Judul],'' [Nama jurnal], vol. [x], no. [x], pp. [x--x], [tahun], doi: [………………………].}\par}
+{\singlespacing
+\printbibliography[heading=none]
+}
 
 \input{chapters/appendix}       % DAFTAR LAMPIRAN & LAMPIRAN 1--9
 

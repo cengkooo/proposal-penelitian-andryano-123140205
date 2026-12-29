@@ -1,0 +1,46 @@
+{
+  "03_Russell1980": {
+    "size_bytes": 3745178,
+    "new": 11,
+    "types": {
+      "Highlight": 9,
+      "Text": 2
+    },
+    "colors": {
+      "Biru": 2,
+      "Kuning": 2,
+      "Hijau": 3,
+      "Merah/pink": 1,
+      "Ungu": 1
+    }
+  },
+  "26_Mariooryad2015": {
+    "size_bytes": 3728447,
+    "new": 11,
+    "types": {
+      "Highlight": 9,
+      "Text": 2
+    },
+    "colors": {
+      "Biru": 2,
+      "Kuning": 1,
+      "Hijau": 4,
+      "Ungu": 1,
+      "Merah/pink": 1
+    }
+  },
+  "41_Soleymani2013": {
+    "size_bytes": 181843,
+    "new": 10,
+    "types": {
+      "Highlight": 8,
+      "Text": 2
+    },
+    "colors": {
+      "Biru": 2,
+      "Kuning": 2,
+      "Hijau": 3,
+      "Merah/pink": 1
+    }
+  }
+}

@@ -51,6 +51,7 @@
 \usepackage{multirow}
 \usepackage{booktabs}
 \usepackage{tikz}
+\usetikzlibrary{positioning}
 \usepackage{enumitem}
 \usepackage{amssymb}       % \square, \checkmark
 \usepackage{needspace}
@@ -77,9 +78,22 @@
 
 % Subbagian: rata kiri, tebal, 11pt, space-before 2pt, space-after 0pt
 \newcommand{\subbagian}[1]{%
-  \vspace{2pt}%
+  \par\vspace{2pt}%
+  \needspace{3\baselineskip}%
   \noindent{\bfseries #1\par}%
+  \nobreak%
 }
+
+% Sub-subbagian (\subsubsection / \subsubsection*): rata kiri, tebal, 11pt, indentasi paragraf berikutnya konsisten 1 cm
+\makeatletter
+\renewcommand{\subsubsection}{\@ifstar{\@subsubbagian}{\@subsubbagian}}
+\newcommand{\@subsubbagian}[1]{%
+  \par\vspace{4pt}%
+  \needspace{3\baselineskip}%
+  \noindent{\bfseries #1\par}%
+  \nobreak%
+}
+\makeatother
 
 % Teks placeholder abu-abu
 \newcommand{\placeholder}[1]{\textcolor{placeholdergray}{#1}}
