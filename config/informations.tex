@@ -1,47 +1,62 @@
 % ============================================================================
 %  Informasi Umum Tugas Akhir Mahasiswa -- Teknik Informatika ITERA
 %  Templat Baku: Bentuk 1: Penelitian Konvensional
+%
+%  Cara pakai:
+%  - Isi seluruh metadata cukup di berkas ini.
+%  - Nilai yang dikosongkan ({}) otomatis tampil sebagai placeholder abu-abu.
+%  - Nilai NIP ditulis angka saja (tanpa awalan "NIP. ").
+%  - Pembimbing 2 (\namadosbingb) hanya dicetak bila tidak kosong.
 % ============================================================================
 
-% Metadata Judul Naskah (Maksimal 16 kata, format Title Case / UPPERCASE)
+% Metadata Judul Naskah (Maksimal 16 kata)
 \newcommand{\thetitle}{Mood-Arc Playlist Generation Berbasis Dynamic Mood Trajectory Menggunakan K-Nearest Neighbors dan Trajectory Alignment}
 \newcommand{\thetitleEN}{Mood-Arc Playlist Generation Based on Dynamic Mood Trajectory Using K-Nearest Neighbors and Trajectory Alignment}
 
-% Informasi Identitas Mahasiswa
+% Identitas Mahasiswa
 \newcommand{\theauthor}{Andryano Shevchenko Limbong}
 \newcommand{\theauthornim}{123140205}
-\newcommand{\thetempatlahir}{[Tempat lahir]}
-\newcommand{\thetanggallahir}{[Tanggal lahir]}
+\newcommand{\thetempatlahir}{Sidikalang}
+\newcommand{\thetanggallahir}{4 Juli 2004}
+\newcommand{\thepasfoto}{} % Contoh: figure/pasfoto.jpg
 
-% Informasi Program Studi & Institusi
+% Program Studi, Institusi & Dokumen
 \newcommand{\theprodi}{Teknik Informatika}
 \newcommand{\thefakultas}{Teknologi Industri}
 \newcommand{\theinstitut}{Institut Teknologi Sumatera}
 \newcommand{\thelokasi}{Lampung Selatan}
-\newcommand{\theyear}{2026}
+\newcommand{\theyear}{2027}
 \newcommand{\thekodematkul}{IF25-40033}
+\newcommand{\thejenisnaskah}{LAPORAN TUGAS AKHIR}
 \newcommand{\thebentuk}{Bentuk 1: Penelitian Konvensional}
+\newcommand{\thelogo}{itera_logo.png}
 
-% Informasi Dosen Pembimbing
+% Kata Kunci Abstrak (pisahkan dengan titik koma)
+\newcommand{\thekeywordsID}{}
+\newcommand{\thekeywordsEN}{}
+
+% Dosen Pembimbing (NIP tanpa awalan "NIP. ")
 \newcommand{\namadosbinga}{Hafiz Budi Firmansyah, S.Kom., M.Sc., Ph.D.}
-\newcommand{\nipdosbinga}{NIP. [………………]}
-\newcommand{\namadosbingb}{[Nama dan gelar]}
-\newcommand{\nipdosbingb}{NIP. [………………]}
+\newcommand{\nipdosbinga}{19910824 201903 1 014}
+\newcommand{\namadosbingb}{I Wayan Wiprayoga Wisesa, S.Kom., M.Kom.} % Kosongkan bila hanya satu pembimbing
+\newcommand{\nipdosbingb}{19890322 201903 1 009}
 
-% Informasi Dosen Penguji
-\newcommand{\namapengujia}{[Nama dan gelar]}
-\newcommand{\nippengujia}{NIP. [………………]}
-\newcommand{\namapengujib}{[Nama dan gelar]}
-\newcommand{\nippengujib}{NIP. [………………]}
+% Dosen Penguji (NIP tanpa awalan "NIP. ")
+\newcommand{\namapengujia}{}
+\newcommand{\nippengujia}{}
+\newcommand{\namapengujib}{}
+\newcommand{\nippengujib}{}
 
-% Informasi Koordinator Program Studi (Changelog 1.2.0)
-\newcommand{\namakaprodi}{[Nama dan gelar]}
-\newcommand{\nipkaprodi}{NIP. [………………]}
+% Koordinator Program Studi (NIP tanpa awalan "NIP. ")
+\newcommand{\namakaprodi}{}
+\newcommand{\nipkaprodi}{}
 
-% Informasi Tanggal Sidang / Bimbingan
-\newcommand{\tanggalsidang}{[tanggal]}
+% Tanggal Dokumen (dipisah sesuai kebutuhan)
+\newcommand{\tanggalpengesahan}{}
+\newcommand{\tanggalpernyataan}{}
 
-% Makro backward-compatibility untuk template lama
+% Makro alias backward-compatibility untuk template lama
+\newcommand{\tanggalsidang}{\tanggalpengesahan}
 \newcommand{\printnim}{\theauthornim}
 \newcommand{\printnamadosbinga}{\namadosbinga}
 \newcommand{\printnipdosbinga}{\nipdosbinga}

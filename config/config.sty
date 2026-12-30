@@ -99,8 +99,36 @@
 }
 \makeatother
 
+\usepackage{etoolbox}      % \ifblank untuk auto-fallback metadata
+
 % Teks placeholder abu-abu
 \newcommand{\placeholder}[1]{\textcolor{placeholdergray}{#1}}
+
+% Helper metadata: tampilkan placeholder abu-abu bila makro kosong, teks normal bila terisi
+\newcommand{\meta}[2]{%
+  \expandafter\ifblank\expandafter{#1}{\placeholder{#2}}{#1}%
+}
+\newcommand{\metaupper}[2]{%
+  \expandafter\ifblank\expandafter{#1}{\placeholder{#2}}{\expandafter\MakeUppercase\expandafter{#1}}%
+}
+\newcommand{\metanip}[1]{%
+  \expandafter\ifblank\expandafter{#1}{\placeholder{NIP. [………………]}}{NIP. #1}%
+}
+\newcommand{\metapasfoto}[1]{%
+  \begingroup
+  \setlength{\fboxsep}{0pt}%
+  \setlength{\fboxrule}{0.75pt}%
+  \expandafter\ifblank\expandafter{#1}{%
+    \fcolorbox{photoborder}{white}{\parbox[c][\dimexpr3.6cm-1.5pt\relax][c]{\dimexpr2.7cm-1.5pt\relax}{\centering\footnotesize\placeholder{[Pas foto 3×4\\ berwarna]}}}%
+  }{%
+    \IfFileExists{#1}{%
+      \includegraphics[width=2.7cm,height=3.6cm,keepaspectratio]{#1}%
+    }{%
+      \fcolorbox{photoborder}{white}{\parbox[c][\dimexpr3.6cm-1.5pt\relax][c]{\dimexpr2.7cm-1.5pt\relax}{\centering\footnotesize\placeholder{[Berkas foto tidak\\ ditemukan]}}}%
+    }%
+  }%
+  \endgroup
+}
 
 % Label status regulasi Peta Kewajiban
 \newcommand{\WAJIB}{\textbf{\textcolor{wajibred}{WAJIB}}}
@@ -216,8 +244,8 @@
   belowskip=8pt
 }
 
-% ---------- Konfigurasi Bibliografi (IEEE Style, BibTeX backend) ----------
-\usepackage[backend=bibtex,citestyle=ieee,bibstyle=ieee,sorting=none]{biblatex}
+% ---------- Konfigurasi Bibliografi (IEEE Style, Biber backend) ----------
+\usepackage[backend=biber,citestyle=ieee,bibstyle=ieee,sorting=none]{biblatex}
 \renewbibmacro{in:}{}
 \renewcommand*{\UrlFont}{\rmfamily}
 \DeclareFieldFormat{issn}{#1}
@@ -230,4 +258,11 @@
   linkcolor=black,
   citecolor=black,
   urlcolor=black
+}
+\AtBeginDocument{%
+  \hypersetup{
+    pdftitle={\thetitle},
+    pdfauthor={\theauthor},
+    pdfkeywords={\thekeywordsID}
+  }%
 }
