@@ -1,0 +1,263 @@
+{
+  "schema_version": 2,
+  "batch": "batch_8",
+  "updated_at": "2026-12-30",
+  "items": {
+    "32_McFee2015_librosa": {
+      "source_pdf": "32_artikel_2015_librosa Audio and Music Signal Analysis in Python.pdf",
+      "output_pdf": "32_artikel_2015_librosa Audio and Music Signal Analysis in Python_BONGKAR.pdf",
+      "summary_pdf": "Ringkasan_32_McFee2015_librosa.pdf",
+      "citekey": "mcfee2015librosa",
+      "tier": "tier-3",
+      "doc_type": "toolchain",
+      "pages": 7,
+      "size_bytes": 958929,
+      "old_annotations": 0,
+      "new_annotations": 9,
+      "total_annotations": 9,
+      "types": {
+        "Highlight": 7,
+        "Text": 2
+      },
+      "colors": {
+        "Kuning": 1,
+        "Hijau": 2,
+        "Biru": 2,
+        "Merah/pink": 1,
+        "Ungu": 1
+      },
+      "preview_pages_checked": [
+        1,
+        2,
+        6
+      ],
+      "ocr_used": false,
+      "status": "pass",
+      "notes_md": "04-Literatur-Review/Papers/03-Tier-3-Contextual-Auxiliary/32-McFee2015-Librosa-Audio-Analysis.md"
+    },
+    "35_Harris2020_NumPy": {
+      "source_pdf": "35_artikel_2020_Array Programming with NumPy.pdf",
+      "output_pdf": "35_artikel_2020_Array Programming with NumPy_BONGKAR.pdf",
+      "summary_pdf": "Ringkasan_35_Harris2020_NumPy.pdf",
+      "citekey": "harris2020array",
+      "tier": "tier-3",
+      "doc_type": "toolchain",
+      "pages": 19,
+      "size_bytes": 1370366,
+      "old_annotations": 0,
+      "new_annotations": 10,
+      "total_annotations": 10,
+      "types": {
+        "Highlight": 8,
+        "Text": 2
+      },
+      "colors": {
+        "Kuning": 1,
+        "Hijau": 2,
+        "Biru": 3,
+        "Merah/pink": 1,
+        "Ungu": 1
+      },
+      "preview_pages_checked": [
+        2,
+        13,
+        16
+      ],
+      "ocr_used": false,
+      "status": "pass",
+      "notes_md": "04-Literatur-Review/Papers/03-Tier-3-Contextual-Auxiliary/35-Harris2020-Array-Programming-NumPy.md"
+    },
+    "36_McKinney2010_pandas": {
+      "source_pdf": "36_artikel_2010_Data Structures for Statistical Computing in Python.pdf",
+      "output_pdf": "36_artikel_2010_Data Structures for Statistical Computing in Python_BONGKAR.pdf",
+      "summary_pdf": "Ringkasan_36_McKinney2010_pandas.pdf",
+      "citekey": "mckinney2010data",
+      "tier": "tier-3",
+      "doc_type": "toolchain",
+      "pages": 6,
+      "size_bytes": 125900,
+      "old_annotations": 0,
+      "new_annotations": 10,
+      "total_annotations": 10,
+      "types": {
+        "Highlight": 8,
+        "Text": 2
+      },
+      "colors": {
+        "Kuning": 1,
+        "Hijau": 2,
+        "Biru": 3,
+        "Merah/pink": 1,
+        "Ungu": 1
+      },
+      "preview_pages_checked": [
+        1,
+        2,
+        3
+      ],
+      "ocr_used": false,
+      "status": "pass",
+      "notes_md": "04-Literatur-Review/Papers/03-Tier-3-Contextual-Auxiliary/36-McKinney2010-Data-Structures-Pandas.md"
+    },
+    "37_Paszke2019_PyTorch": {
+      "source_pdf": "37_artikel_2019_PyTorch An Imperative Style High-Performance Deep Learning Library.pdf",
+      "output_pdf": "37_artikel_2019_PyTorch An Imperative Style High-Performance Deep Learning Library_BONGKAR.pdf",
+      "summary_pdf": "Ringkasan_37_Paszke2019_PyTorch.pdf",
+      "citekey": "paszke2019pytorch",
+      "tier": "tier-3",
+      "doc_type": "toolchain",
+      "pages": 12,
+      "size_bytes": 341361,
+      "old_annotations": 0,
+      "new_annotations": 9,
+      "total_annotations": 9,
+      "types": {
+        "Highlight": 7,
+        "Text": 2
+      },
+      "colors": {
+        "Kuning": 1,
+        "Hijau": 1,
+        "Biru": 2,
+        "Merah/pink": 2,
+        "Ungu": 1
+      },
+      "preview_pages_checked": [
+        1,
+        5,
+        7
+      ],
+      "ocr_used": false,
+      "status": "pass",
+      "notes_md": "04-Literatur-Review/Papers/03-Tier-3-Contextual-Auxiliary/37-Paszke2019-PyTorch-Deep-Learning.md"
+    },
+    "38_Virtanen2020_SciPy": {
+      "source_pdf": "38_artikel_2020_SciPy 1.0 Fundamental Algorithms for Scientific Computing in Python.pdf",
+      "output_pdf": "38_artikel_2020_SciPy 1.0 Fundamental Algorithms for Scientific Computing in Python_BONGKAR.pdf",
+      "summary_pdf": "Ringkasan_38_Virtanen2020_SciPy.pdf",
+      "citekey": "virtanen2020scipy",
+      "tier": "tier-3",
+      "doc_type": "toolchain",
+      "pages": 22,
+      "size_bytes": 1214479,
+      "old_annotations": 0,
+      "new_annotations": 9,
+      "total_annotations": 9,
+      "types": {
+        "Highlight": 7,
+        "Text": 2
+      },
+      "colors": {
+        "Kuning": 1,
+        "Hijau": 2,
+        "Biru": 2,
+        "Merah/pink": 1,
+        "Ungu": 1
+      },
+      "preview_pages_checked": [
+        1,
+        5,
+        13
+      ],
+      "ocr_used": false,
+      "status": "pass",
+      "notes_md": "04-Literatur-Review/Papers/03-Tier-3-Contextual-Auxiliary/38-Virtanen2020-SciPy-Scientific-Computing.md"
+    },
+    "39_Pedregosa2011_scikit": {
+      "source_pdf": "39_artikel_2011_Scikit-learn Machine Learning in Python.pdf",
+      "output_pdf": "39_artikel_2011_Scikit-learn Machine Learning in Python_BONGKAR.pdf",
+      "summary_pdf": "Ringkasan_39_Pedregosa2011_scikit.pdf",
+      "citekey": "pedregosa2011scikit",
+      "tier": "tier-3",
+      "doc_type": "toolchain",
+      "pages": 6,
+      "size_bytes": 86942,
+      "old_annotations": 0,
+      "new_annotations": 9,
+      "total_annotations": 9,
+      "types": {
+        "Text": 2,
+        "Highlight": 7
+      },
+      "colors": {
+        "Kuning": 1,
+        "Hijau": 2,
+        "Biru": 2,
+        "Merah/pink": 1,
+        "Ungu": 1
+      },
+      "preview_pages_checked": [
+        1,
+        2,
+        5
+      ],
+      "ocr_used": false,
+      "status": "pass",
+      "notes_md": "04-Literatur-Review/Papers/03-Tier-3-Contextual-Auxiliary/39-Pedregosa2011-Scikit-Learn-ML.md"
+    },
+    "42_Logan2000": {
+      "source_pdf": "42_artikel_2000_Mel Frequency Cepstral Coefficients for Music Modeling.pdf",
+      "output_pdf": "42_artikel_2000_Mel Frequency Cepstral Coefficients for Music Modeling_BONGKAR.pdf",
+      "summary_pdf": "Ringkasan_42_Logan2000.pdf",
+      "citekey": "",
+      "tier": "tier-3",
+      "doc_type": "classic",
+      "pages": 13,
+      "size_bytes": 192210,
+      "old_annotations": 0,
+      "new_annotations": 9,
+      "total_annotations": 9,
+      "types": {
+        "Highlight": 7,
+        "Text": 2
+      },
+      "colors": {
+        "Kuning": 1,
+        "Hijau": 1,
+        "Biru": 3,
+        "Merah/pink": 1,
+        "Ungu": 1
+      },
+      "preview_pages_checked": [
+        2,
+        5,
+        10
+      ],
+      "ocr_used": true,
+      "status": "pass",
+      "notes_md": "04-Literatur-Review/Papers/03-Tier-3-Contextual-Auxiliary/42-Logan2000-MFCC-Music-Modeling.md"
+    },
+    "43_Scheirer1998": {
+      "source_pdf": "43_artikel_1998_Tempo and Beat Analysis of Acoustic Musical Signals.pdf",
+      "output_pdf": "43_artikel_1998_Tempo and Beat Analysis of Acoustic Musical Signals_BONGKAR.pdf",
+      "summary_pdf": "Ringkasan_43_Scheirer1998.pdf",
+      "citekey": "",
+      "tier": "tier-3",
+      "doc_type": "classic",
+      "pages": 14,
+      "size_bytes": 204867,
+      "old_annotations": 0,
+      "new_annotations": 9,
+      "total_annotations": 9,
+      "types": {
+        "Highlight": 7,
+        "Text": 2
+      },
+      "colors": {
+        "Kuning": 1,
+        "Hijau": 1,
+        "Biru": 2,
+        "Merah/pink": 2,
+        "Ungu": 1
+      },
+      "preview_pages_checked": [
+        1,
+        10,
+        13
+      ],
+      "ocr_used": false,
+      "status": "pass",
+      "notes_md": "04-Literatur-Review/Papers/03-Tier-3-Contextual-Auxiliary/43-Scheirer1998-Tempo-Beat-Analysis.md"
+    }
+  }
+}

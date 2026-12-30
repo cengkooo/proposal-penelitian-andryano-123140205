@@ -1,47 +1,103 @@
 {
-  "08_Wen2026": {
-    "size_bytes": 496936,
-    "new": 18,
-    "types": {
-      "Highlight": 16,
-      "Text": 2
+  "schema_version": 2,
+  "batch": "batch_1",
+  "updated_at": "2026-12-30",
+  "items": {
+    "08_Wen2026": {
+      "source_pdf": "08_artikel_2025_Leakage-Audited Dynamic Arousal Forecasting With Scheduled Future Music.pdf",
+      "output_pdf": "08_artikel_2025_Leakage-Audited Dynamic Arousal Forecasting With Scheduled Future Music_BONGKAR.pdf",
+      "summary_pdf": "Ringkasan_08_Wen2026.pdf",
+      "citekey": "wen2026leakage",
+      "tier": "tier-1",
+      "doc_type": "paper",
+      "pages": 17,
+      "size_bytes": 496936,
+      "old_annotations": 0,
+      "new_annotations": 18,
+      "total_annotations": 18,
+      "types": {
+        "Highlight": 16,
+        "Text": 2
+      },
+      "colors": {
+        "Kuning": 2,
+        "Hijau": 5,
+        "Biru": 5,
+        "Merah/pink": 3,
+        "Ungu": 1
+      },
+      "preview_pages_checked": [
+        1,
+        8,
+        17
+      ],
+      "ocr_used": false,
+      "status": "pass",
+      "notes_md": "04-Literatur-Review/Papers/01-Tier-1-Core-Foundation/04-Wen2025-Leakage-Audited-Dynamic-Arousal.md"
     },
-    "colors": {
-      "Biru": 5,
-      "Kuning": 2,
-      "Hijau": 5,
-      "Merah/pink": 3,
-      "Ungu": 1
-    }
-  },
-  "15_Schweiger2025": {
-    "size_bytes": 3124591,
-    "new": 14,
-    "types": {
-      "Highlight": 12,
-      "Text": 2
+    "15_Schweiger2025": {
+      "source_pdf": "15_artikel_2025_The Impact of Playlist Characteristics on Coherence in User-Curated Music Playlists.pdf",
+      "output_pdf": "15_artikel_2025_The Impact of Playlist Characteristics on Coherence in User-Curated Music Playlists_BONGKAR.pdf",
+      "summary_pdf": "Ringkasan_15_Schweiger2025.pdf",
+      "citekey": "schweiger2025impact",
+      "tier": "tier-1",
+      "doc_type": "paper",
+      "pages": 43,
+      "size_bytes": 3124591,
+      "old_annotations": 0,
+      "new_annotations": 14,
+      "total_annotations": 14,
+      "types": {
+        "Highlight": 12,
+        "Text": 2
+      },
+      "colors": {
+        "Kuning": 3,
+        "Hijau": 2,
+        "Biru": 3,
+        "Merah/pink": 3,
+        "Ungu": 1
+      },
+      "preview_pages_checked": [
+        1,
+        21,
+        43
+      ],
+      "ocr_used": false,
+      "status": "pass",
+      "notes_md": "04-Literatur-Review/Papers/01-Tier-1-Core-Foundation/05-Schweiger2025-Playlist-Coherence.md"
     },
-    "colors": {
-      "Biru": 3,
-      "Merah/pink": 3,
-      "Kuning": 3,
-      "Hijau": 2,
-      "Ungu": 1
-    }
-  },
-  "01_Gaur2023": {
-    "size_bytes": 1191124,
-    "new": 21,
-    "types": {
-      "Highlight": 19,
-      "Text": 2
-    },
-    "colors": {
-      "Biru": 5,
-      "Kuning": 3,
-      "Hijau": 5,
-      "Merah/pink": 3,
-      "Ungu": 3
+    "01_Gaur2023": {
+      "source_pdf": "01_artikel_2023_Mood-Dynamic Playlist Interpolating a Path of Emotions Using a KNN Algorithm.pdf",
+      "output_pdf": "01_artikel_2023_Mood-Dynamic Playlist Interpolating a Path of Emotions Using a KNN Algorithm_BONGKAR.pdf",
+      "summary_pdf": "Ringkasan_01_Gaur2023.pdf",
+      "citekey": "gaur2023mooddynamic",
+      "tier": "tier-1",
+      "doc_type": "thesis",
+      "pages": 65,
+      "size_bytes": 1191124,
+      "old_annotations": 0,
+      "new_annotations": 21,
+      "total_annotations": 21,
+      "types": {
+        "Highlight": 19,
+        "Text": 2
+      },
+      "colors": {
+        "Kuning": 3,
+        "Hijau": 5,
+        "Biru": 5,
+        "Merah/pink": 3,
+        "Ungu": 3
+      },
+      "preview_pages_checked": [
+        1,
+        32,
+        65
+      ],
+      "ocr_used": false,
+      "status": "pass",
+      "notes_md": "04-Literatur-Review/Papers/01-Tier-1-Core-Foundation/01-Gaur2023-Mood-Dynamic.md"
     }
   }
 }

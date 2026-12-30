@@ -1,0 +1,167 @@
+{
+  "schema_version": 2,
+  "batch": "batch_5",
+  "updated_at": "2026-12-30",
+  "items": {
+    "25_Bendada2023": {
+      "source_pdf": "25_artikel_2023_A Scalable Framework for Automatic Playlist Continuation on Music Streaming Services.pdf",
+      "output_pdf": "25_artikel_2023_A Scalable Framework for Automatic Playlist Continuation on Music Streaming Services_BONGKAR.pdf",
+      "summary_pdf": "Ringkasan_25_Bendada2023.pdf",
+      "citekey": "bendada2023scalable",
+      "tier": "tier-2",
+      "doc_type": "paper",
+      "pages": 11,
+      "size_bytes": 999281,
+      "old_annotations": 0,
+      "new_annotations": 13,
+      "total_annotations": 13,
+      "types": {
+        "Highlight": 11,
+        "Text": 2
+      },
+      "colors": {
+        "Kuning": 2,
+        "Hijau": 3,
+        "Biru": 3,
+        "Merah/pink": 2,
+        "Ungu": 1
+      },
+      "preview_pages_checked": [
+        1,
+        6,
+        9
+      ],
+      "ocr_used": false,
+      "status": "pass",
+      "notes_md": "04-Literatur-Review/Papers/02-Tier-2-Methodological-Benchmarks/25-Bendada2023-Scalable-Playlist-Continuation.md"
+    },
+    "34_Montecchio2020": {
+      "source_pdf": "34_artikel_2020_The Skipping Behavior of Users of Music Streaming Services and Its Relation to Musical Structure.pdf",
+      "output_pdf": "34_artikel_2020_The Skipping Behavior of Users of Music Streaming Services and Its Relation to Musical Structure_BONGKAR.pdf",
+      "summary_pdf": "Ringkasan_34_Montecchio2020.pdf",
+      "citekey": "montecchio2020skipping",
+      "tier": "tier-2",
+      "doc_type": "paper",
+      "pages": 16,
+      "size_bytes": 655376,
+      "old_annotations": 0,
+      "new_annotations": 12,
+      "total_annotations": 12,
+      "types": {
+        "Highlight": 10,
+        "Text": 2
+      },
+      "colors": {
+        "Kuning": 2,
+        "Hijau": 3,
+        "Biru": 3,
+        "Merah/pink": 1,
+        "Ungu": 1
+      },
+      "preview_pages_checked": [
+        1,
+        8,
+        13
+      ],
+      "ocr_used": false,
+      "status": "pass",
+      "notes_md": "04-Literatur-Review/Papers/02-Tier-2-Methodological-Benchmarks/34-Montecchio2020-Skipping-Behavior-Music-Structure.md"
+    },
+    "33_Liyanarachchi2025": {
+      "source_pdf": "33_artikel_2025_A Survey on Multimodal Music Emotion Recognition.pdf",
+      "output_pdf": "33_artikel_2025_A Survey on Multimodal Music Emotion Recognition_BONGKAR.pdf",
+      "summary_pdf": "Ringkasan_33_Liyanarachchi2025.pdf",
+      "citekey": "liyanarachchi2025survey",
+      "tier": "tier-2",
+      "doc_type": "survey",
+      "pages": 26,
+      "size_bytes": 2010708,
+      "old_annotations": 0,
+      "new_annotations": 12,
+      "total_annotations": 12,
+      "types": {
+        "Highlight": 10,
+        "Text": 2
+      },
+      "colors": {
+        "Kuning": 2,
+        "Hijau": 2,
+        "Biru": 3,
+        "Merah/pink": 2,
+        "Ungu": 1
+      },
+      "preview_pages_checked": [
+        1,
+        16,
+        18
+      ],
+      "ocr_used": false,
+      "status": "pass",
+      "notes_md": "04-Literatur-Review/Papers/02-Tier-2-Methodological-Benchmarks/33-Liyanarachchi2025-Survey-Multimodal-MER.md"
+    },
+    "27_Jolliffe2016": {
+      "source_pdf": "27_artikel_2016_Principal Component Analysis A Review and Recent Developments.pdf",
+      "output_pdf": "27_artikel_2016_Principal Component Analysis A Review and Recent Developments_BONGKAR.pdf",
+      "summary_pdf": "Ringkasan_27_Jolliffe2016.pdf",
+      "citekey": "jolliffe2016principal",
+      "tier": "tier-2",
+      "doc_type": "paper",
+      "pages": 16,
+      "size_bytes": 768514,
+      "old_annotations": 0,
+      "new_annotations": 12,
+      "total_annotations": 12,
+      "types": {
+        "Highlight": 10,
+        "Text": 2
+      },
+      "colors": {
+        "Kuning": 2,
+        "Hijau": 2,
+        "Biru": 3,
+        "Merah/pink": 2,
+        "Ungu": 1
+      },
+      "preview_pages_checked": [
+        1,
+        2,
+        15
+      ],
+      "ocr_used": false,
+      "status": "pass",
+      "notes_md": "04-Literatur-Review/Papers/02-Tier-2-Methodological-Benchmarks/27-Jolliffe2016-Principal-Component-Analysis.md"
+    },
+    "16_Cardoso2011": {
+      "source_pdf": "16_artikel_2011_MOODetector A Prototype Software Tool for Mood-based Playlist Generation.pdf",
+      "output_pdf": "16_artikel_2011_MOODetector A Prototype Software Tool for Mood-based Playlist Generation_BONGKAR.pdf",
+      "summary_pdf": "Ringkasan_16_Cardoso2011.pdf",
+      "citekey": "cardoso2011moodetector",
+      "tier": "tier-2",
+      "doc_type": "paper",
+      "pages": 12,
+      "size_bytes": 748914,
+      "old_annotations": 0,
+      "new_annotations": 13,
+      "total_annotations": 13,
+      "types": {
+        "Highlight": 11,
+        "Text": 2
+      },
+      "colors": {
+        "Kuning": 2,
+        "Hijau": 2,
+        "Biru": 4,
+        "Merah/pink": 2,
+        "Ungu": 1
+      },
+      "preview_pages_checked": [
+        1,
+        10,
+        12
+      ],
+      "ocr_used": false,
+      "status": "pass",
+      "notes_md": "04-Literatur-Review/Papers/02-Tier-2-Methodological-Benchmarks/13-Cardoso2011-MOODetector-Prototype.md"
+    }
+  }
+}

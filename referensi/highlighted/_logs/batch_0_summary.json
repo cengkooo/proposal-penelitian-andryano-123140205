@@ -1,34 +1,71 @@
 {
-  "05_Bontempelli2022": {
-    "total": 22,
-    "new": 22,
-    "old": 0,
-    "types": {
-      "Text": 2,
-      "Highlight": 20
+  "schema_version": 2,
+  "batch": "batch_0",
+  "updated_at": "2026-12-30",
+  "items": {
+    "05_Bontempelli2022": {
+      "source_pdf": "05_artikel_2022_Flow Moods Recommending Music by Moods on Deezer.pdf",
+      "output_pdf": "05_artikel_2022_Flow Moods Recommending Music by Moods on Deezer_BONGKAR.pdf",
+      "summary_pdf": "Ringkasan_05_Bontempelli2022.pdf",
+      "citekey": "bontempelli2022flowmoods",
+      "tier": "tier-1",
+      "doc_type": "paper",
+      "pages": 5,
+      "size_bytes": 615833,
+      "old_annotations": 0,
+      "new_annotations": 22,
+      "total_annotations": 22,
+      "types": {
+        "Text": 2,
+        "Highlight": 20
+      },
+      "colors": {
+        "Kuning": 4,
+        "Hijau": 2,
+        "Biru": 7,
+        "Merah/pink": 4,
+        "Ungu": 3
+      },
+      "preview_pages_checked": [
+        1,
+        2,
+        5
+      ],
+      "ocr_used": false,
+      "status": "pass",
+      "notes_md": "04-Literatur-Review/Papers/01-Tier-1-Core-Foundation/06-Bontempelli2022-Flow-Moods-Deezer.md"
     },
-    "colors": {
-      "Merah/pink (kritis)": 4,
-      "Kuning (inti)": 4,
-      "Biru (metode)": 7,
-      "Hijau (bukti)": 2,
-      "Ungu (tindak lanjut)": 3
-    }
-  },
-  "02_Aljanaki2017": {
-    "total": 35,
-    "new": 29,
-    "old": 6,
-    "types": {
-      "Text": 2,
-      "Highlight": 27
-    },
-    "colors": {
-      "Hijau (bukti)": 6,
-      "Biru (metode)": 9,
-      "Kuning (inti)": 3,
-      "Merah/pink (kritis)": 6,
-      "Ungu (tindak lanjut)": 3
+    "02_Aljanaki2017": {
+      "source_pdf": "02_artikel_2017_Developing a Benchmark for Emotional Analysis of Music.pdf",
+      "output_pdf": "02_artikel_2017_Developing a Benchmark for Emotional Analysis of Music_BONGKAR.pdf",
+      "summary_pdf": "Ringkasan_02_Aljanaki2017.pdf",
+      "citekey": "aljanaki2017developing",
+      "tier": "tier-1",
+      "doc_type": "paper",
+      "pages": 22,
+      "size_bytes": 4084145,
+      "old_annotations": 6,
+      "new_annotations": 29,
+      "total_annotations": 35,
+      "types": {
+        "Text": 2,
+        "Highlight": 27
+      },
+      "colors": {
+        "Kuning": 3,
+        "Hijau": 6,
+        "Biru": 9,
+        "Merah/pink": 6,
+        "Ungu": 3
+      },
+      "preview_pages_checked": [
+        1,
+        11,
+        22
+      ],
+      "ocr_used": false,
+      "status": "pass",
+      "notes_md": "04-Literatur-Review/Papers/01-Tier-1-Core-Foundation/02-Aljanaki2017-Developing-Benchmark-DEAM.md"
     }
   }
 }

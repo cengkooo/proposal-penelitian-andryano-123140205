@@ -1,0 +1,133 @@
+{
+  "schema_version": 2,
+  "batch": "batch_6",
+  "updated_at": "2026-12-30",
+  "items": {
+    "29_ITU_BS1116": {
+      "source_pdf": "29_standar_2015_Recommendation ITU-R BS.1116-3 Methods for the Subjective Assessment of Small Impairments in Audio Systems.pdf",
+      "output_pdf": "29_standar_2015_Recommendation ITU-R BS.1116-3 Methods for the Subjective Assessment of Small Impairments in Audio Systems_BONGKAR.pdf",
+      "summary_pdf": "Ringkasan_29_ITU_BS1116.pdf",
+      "citekey": "itur2015bs1116",
+      "tier": "tier-2",
+      "doc_type": "standard",
+      "pages": 32,
+      "size_bytes": 687236,
+      "old_annotations": 0,
+      "new_annotations": 16,
+      "total_annotations": 16,
+      "types": {
+        "Highlight": 14,
+        "Text": 2
+      },
+      "colors": {
+        "Kuning": 2,
+        "Hijau": 5,
+        "Biru": 5,
+        "Merah/pink": 1,
+        "Ungu": 1
+      },
+      "preview_pages_checked": [
+        3,
+        19,
+        29
+      ],
+      "ocr_used": false,
+      "status": "pass",
+      "notes_md": "04-Literatur-Review/Papers/02-Tier-2-Methodological-Benchmarks/29-ITU-R-BS1116-3-2015-Subjective-Audio-Assessment.md"
+    },
+    "30_ITU_BS1534_MUSHRA": {
+      "source_pdf": "30_standar_2015_Recommendation ITU-R BS.1534-3 Method for the Subjective Assessment of Intermediate Quality Level of Audio Systems.pdf",
+      "output_pdf": "30_standar_2015_Recommendation ITU-R BS.1534-3 Method for the Subjective Assessment of Intermediate Quality Level of Audio Systems_BONGKAR.pdf",
+      "summary_pdf": "Ringkasan_30_ITU_BS1534_MUSHRA.pdf",
+      "citekey": "",
+      "tier": "tier-2",
+      "doc_type": "standard",
+      "pages": 36,
+      "size_bytes": 980048,
+      "old_annotations": 0,
+      "new_annotations": 17,
+      "total_annotations": 17,
+      "types": {
+        "Highlight": 15,
+        "Text": 2
+      },
+      "colors": {
+        "Kuning": 3,
+        "Hijau": 4,
+        "Biru": 5,
+        "Merah/pink": 2,
+        "Ungu": 1
+      },
+      "preview_pages_checked": [
+        3,
+        10,
+        16
+      ],
+      "ocr_used": false,
+      "status": "pass",
+      "notes_md": "04-Literatur-Review/Papers/03-Tier-3-Contextual-Auxiliary/30-ITU-R-BS1534-3-2015-MUSHRA.md"
+    },
+    "40_UU27_2022": {
+      "source_pdf": "40_regulasi_2022_Undang-Undang Republik Indonesia Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi.pdf",
+      "output_pdf": "40_regulasi_2022_Undang-Undang Republik Indonesia Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi_BONGKAR.pdf",
+      "summary_pdf": "Ringkasan_40_UU27_2022.pdf",
+      "citekey": "uu272022pdp",
+      "tier": "tier-2",
+      "doc_type": "regulation",
+      "pages": 42,
+      "size_bytes": 1634162,
+      "old_annotations": 0,
+      "new_annotations": 2,
+      "total_annotations": 2,
+      "types": {
+        "Highlight": 1,
+        "Text": 1
+      },
+      "colors": {
+        "Kuning": 0,
+        "Hijau": 0,
+        "Biru": 0,
+        "Merah/pink": 1,
+        "Ungu": 0
+      },
+      "preview_pages_checked": [
+        1
+      ],
+      "ocr_used": false,
+      "status": "wrong_source_pdf",
+      "notes_md": "04-Literatur-Review/Papers/02-Tier-2-Methodological-Benchmarks/40-UU-27-2022-Pelindungan-Data-Pribadi.md"
+    },
+    "44_Lerch2012": {
+      "source_pdf": "44_buku_2012_An Introduction to Audio Content Analysis Applications in Signal Processing and Music Informatics.pdf",
+      "output_pdf": "44_buku_2012_An Introduction to Audio Content Analysis Applications in Signal Processing and Music Informatics_BONGKAR.pdf",
+      "summary_pdf": "Ringkasan_44_Lerch2012.pdf",
+      "citekey": "",
+      "tier": "tier-2",
+      "doc_type": "book",
+      "pages": 259,
+      "size_bytes": 4588009,
+      "old_annotations": 0,
+      "new_annotations": 33,
+      "total_annotations": 33,
+      "types": {
+        "Highlight": 31,
+        "Text": 2
+      },
+      "colors": {
+        "Kuning": 8,
+        "Hijau": 5,
+        "Biru": 9,
+        "Merah/pink": 5,
+        "Ungu": 4
+      },
+      "preview_pages_checked": [
+        49,
+        69,
+        176
+      ],
+      "ocr_used": false,
+      "status": "pass",
+      "notes_md": "04-Literatur-Review/Papers/02-Tier-2-Methodological-Benchmarks/44-Lerch2012-Audio-Content-Analysis.md"
+    }
+  }
+}

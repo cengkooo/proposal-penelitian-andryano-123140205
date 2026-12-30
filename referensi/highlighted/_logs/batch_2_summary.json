@@ -1,46 +1,103 @@
 {
-  "03_Russell1980": {
-    "size_bytes": 3745178,
-    "new": 11,
-    "types": {
-      "Highlight": 9,
-      "Text": 2
+  "schema_version": 2,
+  "batch": "batch_2",
+  "updated_at": "2026-12-30",
+  "items": {
+    "03_Russell1980": {
+      "source_pdf": "03_artikel_1980_A Circumplex Model of Affect.pdf",
+      "output_pdf": "03_artikel_1980_A Circumplex Model of Affect_BONGKAR.pdf",
+      "summary_pdf": "Ringkasan_03_Russell1980.pdf",
+      "citekey": "russell1980circumplex",
+      "tier": "tier-1",
+      "doc_type": "paper",
+      "pages": 18,
+      "size_bytes": 3745178,
+      "old_annotations": 0,
+      "new_annotations": 11,
+      "total_annotations": 11,
+      "types": {
+        "Highlight": 9,
+        "Text": 2
+      },
+      "colors": {
+        "Kuning": 2,
+        "Hijau": 3,
+        "Biru": 2,
+        "Merah/pink": 1,
+        "Ungu": 1
+      },
+      "preview_pages_checked": [
+        1,
+        9,
+        18
+      ],
+      "ocr_used": true,
+      "status": "pass",
+      "notes_md": "04-Literatur-Review/Papers/01-Tier-1-Core-Foundation/03-Russell1980-Circumplex-Model.md"
     },
-    "colors": {
-      "Biru": 2,
-      "Kuning": 2,
-      "Hijau": 3,
-      "Merah/pink": 1,
-      "Ungu": 1
-    }
-  },
-  "26_Mariooryad2015": {
-    "size_bytes": 3728447,
-    "new": 11,
-    "types": {
-      "Highlight": 9,
-      "Text": 2
+    "26_Mariooryad2015": {
+      "source_pdf": "26_artikel_2015_Correcting Time-Continuous Emotional Labels by Modeling the Reaction Lag of Evaluators.pdf",
+      "output_pdf": "26_artikel_2015_Correcting Time-Continuous Emotional Labels by Modeling the Reaction Lag of Evaluators_BONGKAR.pdf",
+      "summary_pdf": "Ringkasan_26_Mariooryad2015.pdf",
+      "citekey": "mariooryad2015correcting",
+      "tier": "tier-1",
+      "doc_type": "paper",
+      "pages": 13,
+      "size_bytes": 3728447,
+      "old_annotations": 0,
+      "new_annotations": 11,
+      "total_annotations": 11,
+      "types": {
+        "Highlight": 9,
+        "Text": 2
+      },
+      "colors": {
+        "Kuning": 1,
+        "Hijau": 4,
+        "Biru": 2,
+        "Merah/pink": 1,
+        "Ungu": 1
+      },
+      "preview_pages_checked": [
+        1,
+        6,
+        13
+      ],
+      "ocr_used": false,
+      "status": "pass",
+      "notes_md": "04-Literatur-Review/Papers/01-Tier-1-Core-Foundation/26-Mariooryad2015-Reaction-Lag-Continuous-Labels.md"
     },
-    "colors": {
-      "Biru": 2,
-      "Kuning": 1,
-      "Hijau": 4,
-      "Ungu": 1,
-      "Merah/pink": 1
-    }
-  },
-  "41_Soleymani2013": {
-    "size_bytes": 181843,
-    "new": 10,
-    "types": {
-      "Highlight": 8,
-      "Text": 2
-    },
-    "colors": {
-      "Biru": 2,
-      "Kuning": 2,
-      "Hijau": 3,
-      "Merah/pink": 1
+    "41_Soleymani2013": {
+      "source_pdf": "41_artikel_2013_1000 Songs for Emotional Analysis of Music.pdf",
+      "output_pdf": "41_artikel_2013_1000 Songs for Emotional Analysis of Music_BONGKAR.pdf",
+      "summary_pdf": "Ringkasan_41_Soleymani2013.pdf",
+      "citekey": "soleymani20131000songs",
+      "tier": "tier-1",
+      "doc_type": "paper",
+      "pages": 6,
+      "size_bytes": 183814,
+      "old_annotations": 0,
+      "new_annotations": 11,
+      "total_annotations": 11,
+      "types": {
+        "Highlight": 9,
+        "Text": 2
+      },
+      "colors": {
+        "Kuning": 2,
+        "Hijau": 3,
+        "Biru": 2,
+        "Merah/pink": 1,
+        "Ungu": 1
+      },
+      "preview_pages_checked": [
+        1,
+        3,
+        6
+      ],
+      "ocr_used": false,
+      "status": "pass",
+      "notes_md": "04-Literatur-Review/Papers/01-Tier-1-Core-Foundation/41-Soleymani2013-1000-Songs-Emotional-Analysis.md"
     }
   }
 }

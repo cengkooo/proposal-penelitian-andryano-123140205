@@ -1,73 +1,167 @@
 {
-  "06_Eerola2026": {
-    "size_bytes": 1346903,
-    "new": 11,
-    "types": {
-      "Highlight": 9,
-      "Text": 2
+  "schema_version": 2,
+  "batch": "batch_3",
+  "updated_at": "2026-12-30",
+  "items": {
+    "06_Eerola2026": {
+      "source_pdf": "06_artikel_2025_A Meta-Analysis of Music Emotion Recognition Studies.pdf",
+      "output_pdf": "06_artikel_2025_A Meta-Analysis of Music Emotion Recognition Studies_BONGKAR.pdf",
+      "summary_pdf": "Ringkasan_06_Eerola2026.pdf",
+      "citekey": "eerola2026metaanalysis",
+      "tier": "tier-2",
+      "doc_type": "survey",
+      "pages": 22,
+      "size_bytes": 1346903,
+      "old_annotations": 0,
+      "new_annotations": 11,
+      "total_annotations": 11,
+      "types": {
+        "Highlight": 9,
+        "Text": 2
+      },
+      "colors": {
+        "Kuning": 1,
+        "Hijau": 4,
+        "Biru": 2,
+        "Merah/pink": 1,
+        "Ungu": 1
+      },
+      "preview_pages_checked": [
+        1,
+        11,
+        22
+      ],
+      "ocr_used": false,
+      "status": "pass",
+      "notes_md": "04-Literatur-Review/Papers/02-Tier-2-Methodological-Benchmarks/07-Eerola2026-Meta-Analysis-MER.md"
     },
-    "colors": {
-      "Biru": 2,
-      "Hijau": 4,
-      "Kuning": 1,
-      "Merah/pink": 1,
-      "Ungu": 1
-    }
-  },
-  "07_Li2024_MERT": {
-    "size_bytes": 791259,
-    "new": 7,
-    "types": {
-      "Highlight": 5,
-      "Text": 2
+    "07_Li2024_MERT": {
+      "source_pdf": "07_artikel_2024_MERT Acoustic Music Understanding Model with Large-Scale Self-Supervised Training.pdf",
+      "output_pdf": "07_artikel_2024_MERT Acoustic Music Understanding Model with Large-Scale Self-Supervised Training_BONGKAR.pdf",
+      "summary_pdf": "Ringkasan_07_Li2024_MERT.pdf",
+      "citekey": "li2024mert",
+      "tier": "tier-2",
+      "doc_type": "paper",
+      "pages": 23,
+      "size_bytes": 793085,
+      "old_annotations": 0,
+      "new_annotations": 8,
+      "total_annotations": 8,
+      "types": {
+        "Highlight": 6,
+        "Text": 2
+      },
+      "colors": {
+        "Kuning": 1,
+        "Hijau": 2,
+        "Biru": 1,
+        "Merah/pink": 1,
+        "Ungu": 1
+      },
+      "preview_pages_checked": [
+        1,
+        11,
+        23
+      ],
+      "ocr_used": false,
+      "status": "pass",
+      "notes_md": "04-Literatur-Review/Papers/02-Tier-2-Methodological-Benchmarks/08-Li2024-MERT-Acoustic-Understanding.md"
     },
-    "colors": {
-      "Biru": 1,
-      "Kuning": 1,
-      "Hijau": 2,
-      "Merah/pink": 1
-    }
-  },
-  "09_Kang2025": {
-    "size_bytes": 460251,
-    "new": 7,
-    "types": {
-      "Highlight": 5,
-      "Text": 2
+    "09_Kang2025": {
+      "source_pdf": "09_artikel_2025_Towards Unified Music Emotion Recognition across Dimensional and Categorical Models.pdf",
+      "output_pdf": "09_artikel_2025_Towards Unified Music Emotion Recognition across Dimensional and Categorical Models_BONGKAR.pdf",
+      "summary_pdf": "Ringkasan_09_Kang2025.pdf",
+      "citekey": "kang2025unified",
+      "tier": "tier-2",
+      "doc_type": "paper",
+      "pages": 9,
+      "size_bytes": 462445,
+      "old_annotations": 0,
+      "new_annotations": 8,
+      "total_annotations": 8,
+      "types": {
+        "Highlight": 6,
+        "Text": 2
+      },
+      "colors": {
+        "Kuning": 1,
+        "Hijau": 2,
+        "Biru": 1,
+        "Merah/pink": 1,
+        "Ungu": 1
+      },
+      "preview_pages_checked": [
+        1,
+        4,
+        9
+      ],
+      "ocr_used": false,
+      "status": "pass",
+      "notes_md": "04-Literatur-Review/Papers/02-Tier-2-Methodological-Benchmarks/09-Kang2025-Unified-MER-Dimensional-Categorical.md"
     },
-    "colors": {
-      "Kuning": 1,
-      "Merah/pink": 1,
-      "Biru": 1,
-      "Hijau": 2
-    }
-  },
-  "12_Thome2022": {
-    "size_bytes": 215422,
-    "new": 5,
-    "types": {
-      "Highlight": 4,
-      "Text": 1
+    "12_Thome2022": {
+      "source_pdf": "12_artikel_2022_Musical Audio Similarity with Self-supervised Convolutional Neural Networks.pdf",
+      "output_pdf": "12_artikel_2022_Musical Audio Similarity with Self-supervised Convolutional Neural Networks_BONGKAR.pdf",
+      "summary_pdf": "Ringkasan_12_Thome2022.pdf",
+      "citekey": "thome2022musical",
+      "tier": "tier-2",
+      "doc_type": "paper",
+      "pages": 3,
+      "size_bytes": 218785,
+      "old_annotations": 0,
+      "new_annotations": 7,
+      "total_annotations": 7,
+      "types": {
+        "Highlight": 5,
+        "Text": 2
+      },
+      "colors": {
+        "Kuning": 1,
+        "Hijau": 1,
+        "Biru": 1,
+        "Merah/pink": 1,
+        "Ungu": 1
+      },
+      "preview_pages_checked": [
+        1,
+        2,
+        3
+      ],
+      "ocr_used": false,
+      "status": "pass",
+      "notes_md": "04-Literatur-Review/Papers/02-Tier-2-Methodological-Benchmarks/10-Thome2022-Musical-Audio-Similarity.md"
     },
-    "colors": {
-      "Kuning": 1,
-      "Hijau": 1,
-      "Biru": 1,
-      "Merah/pink": 1
-    }
-  },
-  "23_Belaref2026": {
-    "size_bytes": 3362979,
-    "new": 8,
-    "types": {
-      "Highlight": 6,
-      "Text": 2
-    },
-    "colors": {
-      "Biru": 2,
-      "Kuning": 1,
-      "Merah/pink": 2,
-      "Hijau": 1
+    "23_Belaref2026": {
+      "source_pdf": "23_artikel_2024_Data-Driven Decoding of Russells Circumplex Model of Affect.pdf",
+      "output_pdf": "23_artikel_2024_Data-Driven Decoding of Russells Circumplex Model of Affect_BONGKAR.pdf",
+      "summary_pdf": "Ringkasan_23_Belaref2026.pdf",
+      "citekey": "belaref2026datadriven",
+      "tier": "tier-2",
+      "doc_type": "paper",
+      "pages": 12,
+      "size_bytes": 3365396,
+      "old_annotations": 0,
+      "new_annotations": 9,
+      "total_annotations": 9,
+      "types": {
+        "Highlight": 7,
+        "Text": 2
+      },
+      "colors": {
+        "Kuning": 1,
+        "Hijau": 1,
+        "Biru": 2,
+        "Merah/pink": 2,
+        "Ungu": 1
+      },
+      "preview_pages_checked": [
+        1,
+        6,
+        12
+      ],
+      "ocr_used": false,
+      "status": "pass",
+      "notes_md": "04-Literatur-Review/Papers/02-Tier-2-Methodological-Benchmarks/23-Belaref2024-Data-Driven-Russell-Circumplex.md"
     }
   }
 }

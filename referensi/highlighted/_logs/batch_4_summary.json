@@ -1,0 +1,167 @@
+{
+  "schema_version": 2,
+  "batch": "batch_4",
+  "updated_at": "2026-12-30",
+  "items": {
+    "22_Wang2025": {
+      "source_pdf": "22_artikel_2024_REMAST Real-Time Emotion-Based Music Arrangement With Soft Transition.pdf",
+      "output_pdf": "22_artikel_2024_REMAST Real-Time Emotion-Based Music Arrangement With Soft Transition_BONGKAR.pdf",
+      "summary_pdf": "Ringkasan_22_Wang2025.pdf",
+      "citekey": "wang2025remast",
+      "tier": "tier-2",
+      "doc_type": "paper",
+      "pages": 15,
+      "size_bytes": 15711360,
+      "old_annotations": 0,
+      "new_annotations": 16,
+      "total_annotations": 16,
+      "types": {
+        "Highlight": 14,
+        "Text": 2
+      },
+      "colors": {
+        "Kuning": 3,
+        "Hijau": 4,
+        "Biru": 4,
+        "Merah/pink": 2,
+        "Ungu": 1
+      },
+      "preview_pages_checked": [
+        1,
+        10,
+        13
+      ],
+      "ocr_used": false,
+      "status": "pass",
+      "notes_md": "04-Literatur-Review/Papers/02-Tier-2-Methodological-Benchmarks/22-Wang2024-REMAST-Soft-Transition.md"
+    },
+    "13_Daikoku2022": {
+      "source_pdf": "13_artikel_2022_Agreement Among Human and Automated Estimates of Similarity in a Global Music Sample.pdf",
+      "output_pdf": "13_artikel_2022_Agreement Among Human and Automated Estimates of Similarity in a Global Music Sample_BONGKAR.pdf",
+      "summary_pdf": "Ringkasan_13_Daikoku2022.pdf",
+      "citekey": "daikoku2022agreement",
+      "tier": "tier-2",
+      "doc_type": "paper",
+      "pages": 7,
+      "size_bytes": 921221,
+      "old_annotations": 0,
+      "new_annotations": 14,
+      "total_annotations": 14,
+      "types": {
+        "Highlight": 12,
+        "Text": 2
+      },
+      "colors": {
+        "Kuning": 3,
+        "Hijau": 3,
+        "Biru": 3,
+        "Merah/pink": 2,
+        "Ungu": 1
+      },
+      "preview_pages_checked": [
+        1,
+        4,
+        5
+      ],
+      "ocr_used": false,
+      "status": "pass",
+      "notes_md": "04-Literatur-Review/Papers/02-Tier-2-Methodological-Benchmarks/11-Daikoku2022-Human-Automated-Similarity.md"
+    },
+    "31_Lee2021": {
+      "source_pdf": "31_artikel_2021_Cross-Cultural Mood Perception in Pop Songs and Its Alignment with Mood Detection Algorithms.pdf",
+      "output_pdf": "31_artikel_2021_Cross-Cultural Mood Perception in Pop Songs and Its Alignment with Mood Detection Algorithms_BONGKAR.pdf",
+      "summary_pdf": "Ringkasan_31_Lee2021.pdf",
+      "citekey": "lee2021crosscultural",
+      "tier": "tier-2",
+      "doc_type": "paper",
+      "pages": 8,
+      "size_bytes": 1782629,
+      "old_annotations": 0,
+      "new_annotations": 14,
+      "total_annotations": 14,
+      "types": {
+        "Highlight": 12,
+        "Text": 2
+      },
+      "colors": {
+        "Kuning": 2,
+        "Hijau": 4,
+        "Biru": 3,
+        "Merah/pink": 2,
+        "Ungu": 1
+      },
+      "preview_pages_checked": [
+        1,
+        3,
+        6
+      ],
+      "ocr_used": false,
+      "status": "pass",
+      "notes_md": "04-Literatur-Review/Papers/02-Tier-2-Methodological-Benchmarks/31-Lee2021-Cross-Cultural-Mood-Perception.md"
+    },
+    "14_Tomasi2023": {
+      "source_pdf": "14_artikel_2023_Automatic Music Playlist Generation via Simulation-based Reinforcement Learning.pdf",
+      "output_pdf": "14_artikel_2023_Automatic Music Playlist Generation via Simulation-based Reinforcement Learning_BONGKAR.pdf",
+      "summary_pdf": "Ringkasan_14_Tomasi2023.pdf",
+      "citekey": "tomasi2023automatic",
+      "tier": "tier-2",
+      "doc_type": "paper",
+      "pages": 10,
+      "size_bytes": 638847,
+      "old_annotations": 0,
+      "new_annotations": 13,
+      "total_annotations": 13,
+      "types": {
+        "Highlight": 11,
+        "Text": 2
+      },
+      "colors": {
+        "Kuning": 2,
+        "Hijau": 2,
+        "Biru": 3,
+        "Merah/pink": 3,
+        "Ungu": 1
+      },
+      "preview_pages_checked": [
+        1,
+        6,
+        9
+      ],
+      "ocr_used": false,
+      "status": "pass",
+      "notes_md": "04-Literatur-Review/Papers/02-Tier-2-Methodological-Benchmarks/12-Tomasi2023-Automatic-Playlist-RL.md"
+    },
+    "24_Meyes2019": {
+      "source_pdf": "24_artikel_2019_Ablation Studies in Artificial Neural Networks.pdf",
+      "output_pdf": "24_artikel_2019_Ablation Studies in Artificial Neural Networks_BONGKAR.pdf",
+      "summary_pdf": "Ringkasan_24_Meyes2019.pdf",
+      "citekey": "meyes2019ablation",
+      "tier": "tier-2",
+      "doc_type": "paper",
+      "pages": 19,
+      "size_bytes": 5944995,
+      "old_annotations": 0,
+      "new_annotations": 12,
+      "total_annotations": 12,
+      "types": {
+        "Highlight": 10,
+        "Text": 2
+      },
+      "colors": {
+        "Kuning": 2,
+        "Hijau": 3,
+        "Biru": 3,
+        "Merah/pink": 1,
+        "Ungu": 1
+      },
+      "preview_pages_checked": [
+        1,
+        14,
+        15
+      ],
+      "ocr_used": false,
+      "status": "pass",
+      "notes_md": "04-Literatur-Review/Papers/02-Tier-2-Methodological-Benchmarks/24-Meyes2019-Ablation-Studies.md"
+    }
+  }
+}

@@ -1,0 +1,263 @@
+{
+  "schema_version": 2,
+  "batch": "batch_7",
+  "updated_at": "2026-12-30",
+  "items": {
+    "04_Delbouys2018": {
+      "source_pdf": "04_artikel_2018_Music Mood Detection Based on Audio and Lyrics with Deep Neural Net.pdf",
+      "output_pdf": "04_artikel_2018_Music Mood Detection Based on Audio and Lyrics with Deep Neural Net_BONGKAR.pdf",
+      "summary_pdf": "Ringkasan_04_Delbouys2018.pdf",
+      "citekey": "delbouys2018mood",
+      "tier": "tier-3",
+      "doc_type": "paper",
+      "pages": 6,
+      "size_bytes": 185290,
+      "old_annotations": 0,
+      "new_annotations": 11,
+      "total_annotations": 11,
+      "types": {
+        "Highlight": 9,
+        "Text": 2
+      },
+      "colors": {
+        "Kuning": 2,
+        "Hijau": 3,
+        "Biru": 2,
+        "Merah/pink": 1,
+        "Ungu": 1
+      },
+      "preview_pages_checked": [
+        1,
+        3,
+        4
+      ],
+      "ocr_used": false,
+      "status": "pass",
+      "notes_md": "04-Literatur-Review/Papers/03-Tier-3-Contextual-Auxiliary/14-Delbouys2018-Music-Mood-Audio-Lyrics.md"
+    },
+    "10_Liu2024": {
+      "source_pdf": "10_artikel_2024_Leveraging LLM Embeddings for Cross Dataset Label Alignment and Zero Shot Music Emotion Prediction.pdf",
+      "output_pdf": "10_artikel_2024_Leveraging LLM Embeddings for Cross Dataset Label Alignment and Zero Shot Music Emotion Prediction_BONGKAR.pdf",
+      "summary_pdf": "Ringkasan_10_Liu2024.pdf",
+      "citekey": "liu2024leveraging",
+      "tier": "tier-3",
+      "doc_type": "paper",
+      "pages": 12,
+      "size_bytes": 1377882,
+      "old_annotations": 0,
+      "new_annotations": 12,
+      "total_annotations": 12,
+      "types": {
+        "Highlight": 10,
+        "Text": 2
+      },
+      "colors": {
+        "Kuning": 2,
+        "Hijau": 2,
+        "Biru": 3,
+        "Merah/pink": 2,
+        "Ungu": 1
+      },
+      "preview_pages_checked": [
+        1,
+        7,
+        10
+      ],
+      "ocr_used": false,
+      "status": "pass",
+      "notes_md": "04-Literatur-Review/Papers/03-Tier-3-Contextual-Auxiliary/15-Liu2024-LLM-Embeddings-Cross-Dataset.md"
+    },
+    "11_Pyrovolakis2022": {
+      "source_pdf": "11_artikel_2022_Multi Modal Song Mood Detection with Deep Learning.pdf",
+      "output_pdf": "11_artikel_2022_Multi Modal Song Mood Detection with Deep Learning_BONGKAR.pdf",
+      "summary_pdf": "Ringkasan_11_Pyrovolakis2022.pdf",
+      "citekey": "pyrovolakis2022multimodal",
+      "tier": "tier-3",
+      "doc_type": "paper",
+      "pages": 23,
+      "size_bytes": 931661,
+      "old_annotations": 0,
+      "new_annotations": 10,
+      "total_annotations": 10,
+      "types": {
+        "Highlight": 8,
+        "Text": 2
+      },
+      "colors": {
+        "Kuning": 1,
+        "Hijau": 3,
+        "Biru": 2,
+        "Merah/pink": 1,
+        "Ungu": 1
+      },
+      "preview_pages_checked": [
+        1,
+        14,
+        20
+      ],
+      "ocr_used": false,
+      "status": "pass",
+      "notes_md": "04-Literatur-Review/Papers/03-Tier-3-Contextual-Auxiliary/16-Pyrovolakis2022-Multimodal-Song-Mood.md"
+    },
+    "17_Defferrard2017": {
+      "source_pdf": "17_artikel_2017_FMA A Dataset for Music Analysis.pdf",
+      "output_pdf": "17_artikel_2017_FMA A Dataset for Music Analysis_BONGKAR.pdf",
+      "summary_pdf": "Ringkasan_17_Defferrard2017.pdf",
+      "citekey": "defferrard2017fma",
+      "tier": "tier-3",
+      "doc_type": "paper",
+      "pages": 8,
+      "size_bytes": 294783,
+      "old_annotations": 0,
+      "new_annotations": 8,
+      "total_annotations": 8,
+      "types": {
+        "Highlight": 6,
+        "Text": 2
+      },
+      "colors": {
+        "Kuning": 1,
+        "Hijau": 2,
+        "Biru": 1,
+        "Merah/pink": 1,
+        "Ungu": 1
+      },
+      "preview_pages_checked": [
+        1,
+        2,
+        5
+      ],
+      "ocr_used": false,
+      "status": "pass",
+      "notes_md": "04-Literatur-Review/Papers/03-Tier-3-Contextual-Auxiliary/17-Defferrard2017-FMA-Dataset.md"
+    },
+    "18_Yang2007": {
+      "source_pdf": "18_artikel_2007_Music Emotion Recognition The Role of Individuality.pdf",
+      "output_pdf": "18_artikel_2007_Music Emotion Recognition The Role of Individuality_BONGKAR.pdf",
+      "summary_pdf": "Ringkasan_18_Yang2007.pdf",
+      "citekey": "yang2007music",
+      "tier": "tier-3",
+      "doc_type": "paper",
+      "pages": 9,
+      "size_bytes": 284113,
+      "old_annotations": 0,
+      "new_annotations": 9,
+      "total_annotations": 9,
+      "types": {
+        "Highlight": 7,
+        "Text": 2
+      },
+      "colors": {
+        "Kuning": 1,
+        "Hijau": 2,
+        "Biru": 1,
+        "Merah/pink": 2,
+        "Ungu": 1
+      },
+      "preview_pages_checked": [
+        1,
+        7,
+        8
+      ],
+      "ocr_used": false,
+      "status": "pass",
+      "notes_md": "04-Literatur-Review/Papers/03-Tier-3-Contextual-Auxiliary/18-Yang2007-MER-Role-of-Individuality.md"
+    },
+    "19_Sun2025": {
+      "source_pdf": "19_artikel_2025_Feature Centric Based Deep Learning Approach for Music Mood Recognition with HuBERT Transformer Model.pdf",
+      "output_pdf": "19_artikel_2025_Feature Centric Based Deep Learning Approach for Music Mood Recognition with HuBERT Transformer Model_BONGKAR.pdf",
+      "summary_pdf": "Ringkasan_19_Sun2025.pdf",
+      "citekey": "sun2025feature",
+      "tier": "tier-3",
+      "doc_type": "paper",
+      "pages": 47,
+      "size_bytes": 5582802,
+      "old_annotations": 0,
+      "new_annotations": 10,
+      "total_annotations": 10,
+      "types": {
+        "Highlight": 8,
+        "Text": 2
+      },
+      "colors": {
+        "Kuning": 2,
+        "Hijau": 2,
+        "Biru": 1,
+        "Merah/pink": 2,
+        "Ungu": 1
+      },
+      "preview_pages_checked": [
+        1,
+        10,
+        41
+      ],
+      "ocr_used": false,
+      "status": "pass",
+      "notes_md": "04-Literatur-Review/Papers/03-Tier-3-Contextual-Auxiliary/19-Sun2025-HuBERT-Music-Mood.md"
+    },
+    "20_Abdalla2024": {
+      "source_pdf": "20_artikel_2024_Emotion Manipulation Through Music A Deep Learning Interactive Visual Approach.pdf",
+      "output_pdf": "20_artikel_2024_Emotion Manipulation Through Music A Deep Learning Interactive Visual Approach_BONGKAR.pdf",
+      "summary_pdf": "Ringkasan_20_Abdalla2024.pdf",
+      "citekey": "abdalla2024emotion",
+      "tier": "tier-3",
+      "doc_type": "paper",
+      "pages": 9,
+      "size_bytes": 1039925,
+      "old_annotations": 0,
+      "new_annotations": 9,
+      "total_annotations": 9,
+      "types": {
+        "Highlight": 7,
+        "Text": 2
+      },
+      "colors": {
+        "Kuning": 1,
+        "Hijau": 2,
+        "Biru": 2,
+        "Merah/pink": 1,
+        "Ungu": 1
+      },
+      "preview_pages_checked": [
+        1,
+        4,
+        8
+      ],
+      "ocr_used": false,
+      "status": "pass",
+      "notes_md": "04-Literatur-Review/Papers/03-Tier-3-Contextual-Auxiliary/20-Abdalla2024-Emotion-Manipulation-Music.md"
+    },
+    "28_Brost2019_MSSD": {
+      "source_pdf": "28_artikel_2019_The Music Streaming Sessions Dataset.pdf",
+      "output_pdf": "28_artikel_2019_The Music Streaming Sessions Dataset_BONGKAR.pdf",
+      "summary_pdf": "Ringkasan_28_Brost2019_MSSD.pdf",
+      "citekey": "",
+      "tier": "tier-3",
+      "doc_type": "paper",
+      "pages": 7,
+      "size_bytes": 527832,
+      "old_annotations": 0,
+      "new_annotations": 9,
+      "total_annotations": 9,
+      "types": {
+        "Highlight": 7,
+        "Text": 2
+      },
+      "colors": {
+        "Kuning": 1,
+        "Hijau": 2,
+        "Biru": 2,
+        "Merah/pink": 1,
+        "Ungu": 1
+      },
+      "preview_pages_checked": [
+        1,
+        4,
+        5
+      ],
+      "ocr_used": false,
+      "status": "pass",
+      "notes_md": "04-Literatur-Review/Papers/03-Tier-3-Contextual-Auxiliary/28-Brost2019-Music-Streaming-Sessions-Dataset.md"
+    }
+  }
+}

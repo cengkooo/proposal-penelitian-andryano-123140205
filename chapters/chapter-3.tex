@@ -56,7 +56,10 @@ Tahapan penyiapan dan prapemrosesan data dijalankan melalui empat prosedur:
   \item Pemotongan \textit{offset} pemanasan (\textit{lead-in truncation}): sesuai protokol resmi DEAM, 15 detik pertama dari setiap klip audio diabaikan karena merupakan fase penyesuaian anotator manusia terhadap stimulus lagu. Dari total 45 detik durasi klip, segmen detik ke-15 hingga detik ke-44,5 dipertahankan, menghasilkan tepat 30 detik data representatif (60 \textit{timestamp} telemetri per lagu pada laju 2~Hz).
   \item Normalisasi ruang emosi simetris: anotasi statis DEAM (\texttt{valence\_mean} dan \texttt{arousal\_mean}, rentang teramati $[1{,}6, 8{,}4]$ dan $[1{,}6, 8{,}1]$ pada skala Likert $[1{,}0, 9{,}0]$) ditransformasikan secara linier ke koordinat Cartesian simetris $[-1{,}0, +1{,}0]$ melalui Persamaan~\eqref{eq:norm} (diimplementasikan sebagai $\mathrm{clip}((x - 5{,}0)/4{,}0, -1{,}0, +1{,}0)$):
   \begin{equation}
-    v_{\mathrm{norm}} = 2 \cdot \left(\frac{v - v_{\min}}{v_{\max} - v_{\min}}\right) - 1, \quad a_{\mathrm{norm}} = 2 \cdot \left(\frac{a - a_{\min}}{a_{\max} - a_{\min}}\right) - 1
+    \begin{aligned}
+      v_{\mathrm{norm}} &= 2 \cdot \left(\frac{v - v_{\min}}{v_{\max} - v_{\min}}\right) - 1, \\
+      a_{\mathrm{norm}} &= 2 \cdot \left(\frac{a - a_{\min}}{a_{\max} - a_{\min}}\right) - 1
+    \end{aligned}
     \label{eq:norm}
   \end{equation}
   dengan $v_{\min} = a_{\min} = 1{,}0$ dan $v_{\max} = a_{\max} = 9{,}0$, sehingga titik netralitas afektif berada tepat pada $(0, 0)$. Sebaliknya, berkas anotasi dinamis 2~Hz (\texttt{valence.csv} dan \texttt{arousal.csv}) pada rilis resmi DEAM sudah berada dalam skala $[-1{,}0, +1{,}0]$ (rentang teramati pada segmen stabil detik ke-15,0 sampai ke-44,5 adalah $[-0{,}679353, 0{,}716]$ untuk \textit{Valence} dan $[-0{,}772351, 0{,}83]$ untuk \textit{Arousal}; tanpa nilai kosong), sehingga langsung digunakan tanpa penskalaan ulang.
@@ -163,9 +166,10 @@ Untuk membuktikan bahwa penurunan nilai \textit{Boundary Smoothness} ($\mathcal{
 \subsubsection*{3.5.4 Verifikasi Replikasi Model Acuan pada DMDD dan MSD Subset}
 Sebagai pembuktian kelayakan teknis sebelum eksperimen komparatif utama pada korpus DEAM di tahap implementasi, algoritma dua tahap Gaur dan Donnelly~\cite{gaur2023mooddynamic, gaur2024smooth} telah direplikasi secara mandiri pada dataset aslinya, yaitu DMDD~\cite{delbouys2018mood} (18.644 lagu, 2.720 titik \textit{Valence-Arousal} unik yang cocok hingga enam angka desimal terhadap Tabel~2 dan Tabel~3 tesis Gaur~\cite{gaur2023mooddynamic}) serta irisan DMDD dengan \textit{Million Song Dataset} (MSD) Subset~\cite{bertinmahieux2011msd} (224 lagu dan 78 fitur audio). Ringkasan hasil replikasi DMDD mode \textit{mood-only} (4.500 daftar putar, 12 rute dua arah, $K \in \{3, 7, 11, 15, 19\}$, $M \in \{5, 12, 19\}$, 5 ulangan) disajikan berdampingan dengan acuan Tabel~15 baris \textit{Deezer} tesis Gaur~\cite{gaur2023mooddynamic} pada Tabel~\ref{tab:3.1}.
 
+\par\vspace{6pt}\noindent\begin{minipage}{\textwidth}
 \begin{center}
 \refstepcounter{table}\label{tab:3.1}
-{\bfseries Tabel \thetable\ Hasil Replikasi Model Acuan pada DMDD Mood-Only ($n = 4.500$)}\par
+{\bfseries Tabel \thetable\ Hasil Replikasi Model Acuan pada DMDD Mood-Only \mbox{($n = 4.500$)}}\par
 \addcontentsline{lot}{table}{\protect\numberline{\thetable}Hasil Replikasi Model Acuan pada DMDD Mood-Only ($n = 4.500$)}
 \end{center}
 \vspace{-4pt}
@@ -182,15 +186,15 @@ Acuan Gaur~\cite{gaur2023mooddynamic} ($n = 120.000$) & 0,933566 & 0,159031 & 0,
 \end{tabularx}
 \endgroup
 \vspace{2pt}
-\noindent{\fontsize{10}{12}\selectfont\textit{Sumber: Berkas \texttt{batch\_quadrant\_experiments\_dmdd.csv} replikasi lokal CPU (2026) dan Tabel~15 baris Deezer tesis Gaur~\cite{gaur2023mooddynamic}. Pada eksekusi GPU Colab, metrik Cosine mencatat rerata 0,961119 dan variansi 0,000836 akibat selisih presisi floating-point saat pemutusan seri.}}\par
-\vspace{6pt}
+\noindent{\raggedright\fontsize{10}{12}\selectfont\textit{Sumber: Berkas \texttt{batch\_quadrant\_experiments\_dmdd.csv} replikasi lokal CPU (2026) dan Tabel~15 baris Deezer tesis Gaur~\cite{gaur2023mooddynamic}. Pada eksekusi GPU Colab, metrik Cosine mencatat rerata 0,961119 dan variansi 0,000836 akibat selisih presisi floating-point saat pemutusan seri.}\par}
+\end{minipage}\par\vspace{6pt}
 
 Tabel~\ref{tab:3.1} memperlihatkan dua perilaku utama rujukan asli: metrik \textit{Cosine} menghasilkan variansi ukuran langkah hampir tujuh kali lipat lebih besar dibandingkan \textit{Euclidean} (0,000832 terhadap 0,000121) karena mengabaikan magnitudo langkah, sedangkan seluruh tingkat nilai $K$ ($3$ hingga $19$) pada \textit{Euclidean} menghasilkan nilai identik (0,959330) akibat keruntuhan mode \textit{mood-only} menjadi 1-NN efektif. Selanjutnya, 15 fitur Spotify dan 52 fitur segmen audio tidak dapat diambil ulang karena Spotify membatasi titik akhir \texttt{/v1/audio-features} dan \texttt{/v1/audio-analysis} sejak 27 November 2024 bagi aplikasi baru serta mode pengembangan tanpa persetujuan kuota diperpanjang sebelumnya~\cite{spotify2024webapi}. Pengujian dengan fitur audio terpisah karena itu dilakukan menggunakan irisan 224 lagu DMDD dan MSD Subset (78 fitur; 1.800 daftar putar, $K \in \{3, 7, 11\}$, $M \in \{5, 12\}$, 5 ulangan), sebagaimana dirangkum pada Tabel~\ref{tab:3.2}.
 
 \par\vspace{6pt}\noindent\begin{minipage}{\textwidth}
 \begin{center}
 \refstepcounter{table}\label{tab:3.2}
-{\bfseries Tabel \thetable\ Hasil Replikasi pada Irisan DMDD dan MSD-224 ($n = 1.800$)}\par
+{\bfseries Tabel \thetable\ Hasil Replikasi pada Irisan DMDD dan MSD-224 \mbox{($n = 1.800$)}}\par
 \addcontentsline{lot}{table}{\protect\numberline{\thetable}Hasil Replikasi pada Irisan DMDD dan MSD-224 ($n = 1.800$)}
 \end{center}
 \vspace{-4pt}
@@ -207,7 +211,7 @@ Acuan Gaur~\cite{gaur2023mooddynamic} MSD ($n = 120.000$) & 0,873421 & -- & 0,00
 \end{tabularx}
 \endgroup
 \vspace{2pt}
-\noindent{\fontsize{10}{12}\selectfont\textit{Sumber: Berkas \texttt{batch\_quadrant\_experiments\_dmdd\_msd224.csv} replikasi lokal CPU (2026) dan Tabel~15 baris MSD tesis Gaur~\cite{gaur2023mooddynamic}.}}
+\noindent{\raggedright\fontsize{10}{12}\selectfont\textit{Sumber: Berkas \texttt{batch\_quadrant\_experiments\_dmdd\_msd224.csv} replikasi lokal CPU (2026) dan Tabel~15 baris MSD tesis Gaur~\cite{gaur2023mooddynamic}.}\par}
 \end{minipage}\par\vspace{6pt}
 
 Pada Tabel~\ref{tab:3.2}, uji peringkat bertanda Wilcoxon berpasangan ($N = 360$) mengonfirmasi ketiadaan perbedaan signifikan \textit{Mood PCC} antar seluruh sepuluh pasangan metrik ($p > 0{,}22$), sedangkan \textit{Jaccard} mencatat \textit{Audio PCC} terendah (0,328128) dan \textit{Cosine} mencatat variansi langkah audio tertinggi (0,012844). Perbedaan angka absolut \textit{Mood PCC} terhadap Tabel~15 Gaur (0,6646 dibandingkan 0,8734) wajar terjadi akibat ukuran irisan MSD Subset yang jauh lebih kecil (224 dibandingkan 17.751 lagu dari arsip penuh $\sim$280~GB) serta 5 ulangan acak per konfigurasi dibandingkan 120.000 daftar putar. Analisis arah lintasan 12 rute (metrik \textit{Euclidean}) turut mengonfirmasi hierarki Tabel~18 tesis Gaur~\cite{gaur2023mooddynamic} bahwa rute diagonal menghasilkan kelurusan paling tinggi (0,9979 pada DMDD; 0,8892 pada MSD-224) dibandingkan kategori vertikal (0,9351; 0,6013) dan horizontal (0,9450; 0,5033). Sebagai catatan transparansi, rute tunggal terendah pada replikasi ini adalah \textit{Vertical} Q3 ke Q2 dan Q2 ke Q3 (DMDD 0,8828; MSD-224 0,4078 sampai 0,4481), berbeda dari Tabel~18 tesis Gaur yang menempatkan pasangan II--III sebagai non-diagonal tertinggi (0,8888--0,8897; 1.770 titik unik) dan \textit{Horizontal} I--II sebagai terendah (0,7946--0,7961); perbedaan ini dipicu pergeseran titik asal $(0,0)$ akibat \textit{min-max scaling} koordinat DMDD ke $[-1, +1]$ (titik unik Q2 menyusut dari 832 menjadi 497, sedangkan Q4 naik dari 339 menjadi 622) serta jumlah ulangan acak yang terbatas. Seluruh keterbatasan DMDD/MSD tersebut serta absennya anotasi emosi dinamis internal lagu melandasi pelaksanaan pengujian komparatif utama model acuan melawan model usulan secara setara pada korpus DEAM di tahap implementasi Tugas Akhir~2.
@@ -231,7 +235,7 @@ Pengujian menggunakan metode \textit{blind A/B test} yang mengadaptasi prinsip p
 \subsubsection*{3.6.2 Desain Stimulus Audio Terisolasi}
 Mendengarkan daftar putar penuh berdurasi puluhan menit rentan memicu kelelahan pendengar dan bias selera genre atau lirik. Stimulus uji difokuskan tepat pada titik pergantian lagu berdurasi total 30 detik sesuai Persamaan~\eqref{eq:stimulus}:
 \begin{equation}
-  \text{Stimulus} = [\text{Audio } L_j \text{ (15 detik \textit{outro})}] + [\text{Audio } L_{j+1} \text{ (15 detik \textit{intro})}]
+  \text{Stimulus} = [\text{Audio } L_j\text{ (15~s \textit{outro})}] + [\text{Audio } L_{j+1}\text{ (15~s \textit{intro})}]
   \label{eq:stimulus}
 \end{equation}
 Sebanyak 6 pasang stimulus terisolasi dipilih untuk mewakili tiga skenario rute perpindahan emosi: pasangan 1 dan 2 pada rute diagonal kontinu (Q3 ke Q1), pasangan 3 dan 4 pada rute relaksasi (Q1 ke Q4), serta pasangan 5 dan 6 pada rute peningkatan energi (Q4 ke Q1).

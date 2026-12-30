@@ -1,0 +1,231 @@
+{
+  "schema_version": 2,
+  "batch": "batch_9",
+  "updated_at": "2026-12-30",
+  "items": {
+    "45_Wilkins2025": {
+      "source_pdf": "45_artikel_2025_Controllable Embedding Transformation for Mood-Guided Music Retrieval.pdf",
+      "output_pdf": "45_artikel_2025_Controllable Embedding Transformation for Mood-Guided Music Retrieval_BONGKAR.pdf",
+      "summary_pdf": "Ringkasan_45_Wilkins2025.pdf",
+      "citekey": "wilkins2025controllable",
+      "tier": "tier-2",
+      "doc_type": "paper",
+      "pages": 5,
+      "size_bytes": 457117,
+      "old_annotations": 0,
+      "new_annotations": 17,
+      "total_annotations": 17,
+      "types": {
+        "Highlight": 15,
+        "Text": 2
+      },
+      "colors": {
+        "Kuning": 3,
+        "Hijau": 4,
+        "Biru": 4,
+        "Merah/pink": 3,
+        "Ungu": 1
+      },
+      "preview_pages_checked": [
+        1,
+        3,
+        4
+      ],
+      "ocr_used": false,
+      "status": "pass",
+      "notes_md": "04-Literatur-Review/Papers/02-Tier-2-Methodological-Benchmarks/45-Wilkins2025-Controllable-Mood-Retrieval.md"
+    },
+    "46_Zeng2026": {
+      "source_pdf": "46_artikel_2026_Mood-Aware Music Recommendation Integrating User Affective Signals into Ranking Systems.pdf",
+      "output_pdf": "46_artikel_2026_Mood-Aware Music Recommendation Integrating User Affective Signals into Ranking Systems_BONGKAR.pdf",
+      "summary_pdf": "Ringkasan_46_Zeng2026.pdf",
+      "citekey": "zeng2026moodaware",
+      "tier": "tier-2",
+      "doc_type": "paper",
+      "pages": 13,
+      "size_bytes": 481503,
+      "old_annotations": 0,
+      "new_annotations": 15,
+      "total_annotations": 15,
+      "types": {
+        "Highlight": 13,
+        "Text": 2
+      },
+      "colors": {
+        "Kuning": 3,
+        "Hijau": 4,
+        "Biru": 3,
+        "Merah/pink": 2,
+        "Ungu": 1
+      },
+      "preview_pages_checked": [
+        1,
+        9,
+        10
+      ],
+      "ocr_used": false,
+      "status": "pass",
+      "notes_md": "04-Literatur-Review/Papers/02-Tier-2-Methodological-Benchmarks/46-Zeng2026-Mood-Aware-Music-Recommendation.md"
+    },
+    "47_Zhang2025": {
+      "source_pdf": "47_artikel_2024_Personalized Dynamic Music Emotion Recognition with Dual-Scale Attention-Based Meta-Learning.pdf",
+      "output_pdf": "47_artikel_2024_Personalized Dynamic Music Emotion Recognition with Dual-Scale Attention-Based Meta-Learning_BONGKAR.pdf",
+      "summary_pdf": "Ringkasan_47_Zhang2025.pdf",
+      "citekey": "zhang2025personalized",
+      "tier": "tier-2",
+      "doc_type": "paper",
+      "pages": 9,
+      "size_bytes": 2651074,
+      "old_annotations": 0,
+      "new_annotations": 16,
+      "total_annotations": 16,
+      "types": {
+        "Highlight": 14,
+        "Text": 2
+      },
+      "colors": {
+        "Kuning": 3,
+        "Hijau": 4,
+        "Biru": 4,
+        "Merah/pink": 2,
+        "Ungu": 1
+      },
+      "preview_pages_checked": [
+        1,
+        6,
+        7
+      ],
+      "ocr_used": false,
+      "status": "pass",
+      "notes_md": "04-Literatur-Review/Papers/02-Tier-2-Methodological-Benchmarks/47-Zhang2025-Personalized-Dynamic-MER.md"
+    },
+    "48_Dai2026": {
+      "source_pdf": "48_artikel_2026_Predicting Music Valence and Arousal via Textual and Multimodal In-Context Learning in Large Language Models.pdf",
+      "output_pdf": "48_artikel_2026_Predicting Music Valence and Arousal via Textual and Multimodal In-Context Learning in Large Language Models_BONGKAR.pdf",
+      "summary_pdf": "Ringkasan_48_Dai2026.pdf",
+      "citekey": "dai2026predicting",
+      "tier": "tier-2",
+      "doc_type": "paper",
+      "pages": 5,
+      "size_bytes": 514021,
+      "old_annotations": 0,
+      "new_annotations": 14,
+      "total_annotations": 14,
+      "types": {
+        "Highlight": 12,
+        "Text": 2
+      },
+      "colors": {
+        "Kuning": 2,
+        "Hijau": 4,
+        "Biru": 3,
+        "Merah/pink": 2,
+        "Ungu": 1
+      },
+      "preview_pages_checked": [
+        1,
+        3,
+        4
+      ],
+      "ocr_used": false,
+      "status": "pass",
+      "notes_md": "04-Literatur-Review/Papers/02-Tier-2-Methodological-Benchmarks/48-Dai2026-Predicting-VA-LLM-ICL.md"
+    },
+    "49_Deldjoo2024": {
+      "source_pdf": "49_artikel_2024_Content-driven Music Recommendation Evolution State of the Art and Challenges.pdf",
+      "output_pdf": "49_artikel_2024_Content-driven Music Recommendation Evolution State of the Art and Challenges_BONGKAR.pdf",
+      "summary_pdf": "Ringkasan_49_Deldjoo2024.pdf",
+      "citekey": "deldjoo2024content",
+      "tier": "tier-2",
+      "doc_type": "survey",
+      "pages": 29,
+      "size_bytes": 339640,
+      "old_annotations": 0,
+      "new_annotations": 16,
+      "total_annotations": 16,
+      "types": {
+        "Highlight": 14,
+        "Text": 2
+      },
+      "colors": {
+        "Kuning": 3,
+        "Hijau": 3,
+        "Biru": 4,
+        "Merah/pink": 3,
+        "Ungu": 1
+      },
+      "preview_pages_checked": [
+        1,
+        20,
+        24
+      ],
+      "ocr_used": false,
+      "status": "pass",
+      "notes_md": "04-Literatur-Review/Papers/02-Tier-2-Methodological-Benchmarks/49-Deldjoo2024-Content-Driven-Music-Rec-Survey.md"
+    },
+    "50_Tran2025": {
+      "source_pdf": "50_artikel_2025_Beyond the past Leveraging Audio and Human Memory for Sequential Music Recommendation.pdf",
+      "output_pdf": "50_artikel_2025_Beyond the past Leveraging Audio and Human Memory for Sequential Music Recommendation_BONGKAR.pdf",
+      "summary_pdf": "Ringkasan_50_Tran2025.pdf",
+      "citekey": "tran2025beyond",
+      "tier": "tier-2",
+      "doc_type": "paper",
+      "pages": 6,
+      "size_bytes": 672760,
+      "old_annotations": 0,
+      "new_annotations": 14,
+      "total_annotations": 14,
+      "types": {
+        "Highlight": 12,
+        "Text": 2
+      },
+      "colors": {
+        "Kuning": 2,
+        "Hijau": 4,
+        "Biru": 3,
+        "Merah/pink": 2,
+        "Ungu": 1
+      },
+      "preview_pages_checked": [
+        1,
+        4,
+        5
+      ],
+      "ocr_used": false,
+      "status": "pass",
+      "notes_md": "04-Literatur-Review/Papers/02-Tier-2-Methodological-Benchmarks/50-Tran2025-REACTA-Sequential-Music-Rec.md"
+    },
+    "51_Delcluze2025": {
+      "source_pdf": "51_artikel_2025_Text2Playlist Generating Personalized Playlists from Text on Deezer.pdf",
+      "output_pdf": "51_artikel_2025_Text2Playlist Generating Personalized Playlists from Text on Deezer_BONGKAR.pdf",
+      "summary_pdf": "Ringkasan_51_Delcluze2025.pdf",
+      "citekey": "delcluze2025text2playlist",
+      "tier": "tier-2",
+      "doc_type": "paper",
+      "pages": 7,
+      "size_bytes": 443710,
+      "old_annotations": 0,
+      "new_annotations": 14,
+      "total_annotations": 14,
+      "types": {
+        "Highlight": 12,
+        "Text": 2
+      },
+      "colors": {
+        "Kuning": 2,
+        "Hijau": 4,
+        "Biru": 4,
+        "Merah/pink": 1,
+        "Ungu": 1
+      },
+      "preview_pages_checked": [
+        1,
+        3,
+        4
+      ],
+      "ocr_used": false,
+      "status": "pass",
+      "notes_md": "04-Literatur-Review/Papers/02-Tier-2-Methodological-Benchmarks/51-Delcluze2025-Text2Playlist-Deezer.md"
+    }
+  }
+}
