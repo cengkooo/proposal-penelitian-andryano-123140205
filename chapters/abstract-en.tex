@@ -4,5 +4,5 @@
 {\singlespacing\raggedright\placeholder{[………………………………………………………………… dst]}\par}
 
 \vspace{8pt}
-\noindent\placeholder{Keywords: [kata kunci 1; kata kunci 2; kata kunci 3]}\par
+\noindent\expandafter\ifblank\expandafter{\thekeywordsEN}{\placeholder{Keywords: [kata kunci 1; kata kunci 2; kata kunci 3]}}{Keywords: \thekeywordsEN}\par
 \clearpage

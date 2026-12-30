@@ -4,5 +4,5 @@
 {\singlespacing\raggedright\placeholder{[………………………………………………………………… dst]}\par}
 
 \vspace{8pt}
-\noindent\placeholder{Kata kunci: [kata kunci 1; kata kunci 2; kata kunci 3]}\par
+\noindent\expandafter\ifblank\expandafter{\thekeywordsID}{\placeholder{Kata kunci: [kata kunci 1; kata kunci 2; kata kunci 3]}}{Kata kunci: \thekeywordsID}\par
 \clearpage

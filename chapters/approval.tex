@@ -1,53 +1,60 @@
 \phantomsection\addcontentsline{toc}{chapter}{LEMBAR PENGESAHAN}
 \judulbagian{LEMBAR PENGESAHAN}
 
-\noindent Saya menyatakan bahwa Tugas Akhir berjudul ``\placeholder{[Judul Tugas Akhir, maksimal 16 kata]}'' merupakan hasil karya saya sendiri dan belum pernah diajukan, baik sebagian maupun seluruhnya, di Institut Teknologi Sumatera atau institusi pendidikan lain oleh saya maupun pihak lain.\par
+\noindent Saya menyatakan bahwa Tugas Akhir berjudul ``\meta{\thetitle}{[Judul Tugas Akhir, maksimal 16 kata]}'' merupakan hasil karya saya sendiri dan belum pernah diajukan, baik sebagian maupun seluruhnya, di \meta{\theinstitut}{[Nama Institut]} atau institusi pendidikan lain oleh saya maupun pihak lain.\par
 
-\vspace{6pt}
+\vspace{14pt}
+\begingroup\setstretch{1.0}
 \noindent
-\begin{tabular*}{\textwidth}{@{}p{7.9cm}@{\extracolsep{\fill}}@{}p{3.0cm}@{}}
-\parbox[t]{7.8cm}{%
-  \singlespacing
-  Lampung Selatan, [tanggal]\par
-  \vspace{1.2cm}%
-  \placeholder{[Nama mahasiswa]}\par
+\begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}r@{}}
+\begin{minipage}[t][3.6cm][s]{7.9cm}
+  \vspace{0pt}%
+  \raggedright
+  \meta{\thelokasi}{[Lokasi]}, \meta{\tanggalpengesahan}{[tanggal]}\par
+  \vfill
+  \meta{\theauthor}{[Nama mahasiswa]}\par
   \vspace{1pt}%
-  \placeholder{[NIM]}%
-} & \parbox[t]{3.0cm}{%
-  \centering
-  \fcolorbox{photoborder}{white}{\parbox[c][3.3cm][c]{2.6cm}{\centering\footnotesize\placeholder{[Pas foto 3×4\\ berwarna]}}}%
-}
-\end{tabular*}
+  \meta{\theauthornim}{[NIM]}%
+\end{minipage} &
+\begin{minipage}[t][3.6cm][t]{2.7cm}
+  \vspace{0pt}%
+  \metapasfoto{\thepasfoto}%
+\end{minipage}
+\end{tabular*}\par
 
-\vspace{6pt}
-\begingroup\singlespacing
+\vspace{14pt}
 \noindent Diperiksa dan disetujui oleh,\par
-\vspace{2pt}
+\vspace{3pt}
 \noindent Pembimbing\par
 \vspace{1pt}
 \begingroup\setlength{\leftskip}{0.635cm}
-\noindent 1.[Nama dan gelar]\\
-\placeholder{NIP. [………………]}\par
+\noindent 1.\ \meta{\namadosbinga}{[Nama dan gelar]}\\
+\metanip{\nipdosbinga}%
+\expandafter\ifblank\expandafter{\namadosbingb}{}{%
+  \\[3pt]
+  2.\ \namadosbingb\\
+  \metanip{\nipdosbingb}%
+}\par
 \endgroup
 
-\vspace{4pt}
+\vspace{5pt}
 \noindent Penguji\par
 \vspace{1pt}
 \begingroup\setlength{\leftskip}{0.635cm}
-\noindent 1.[Nama dan gelar]\\
-\placeholder{NIP. [………………]}\\[2pt]
-2.[Nama dan gelar]\\
-\placeholder{NIP. [………………]}\par
+\noindent 1.\ \meta{\namapengujia}{[Nama dan gelar]}\\
+\metanip{\nippengujia}\\[3pt]
+2.\ \meta{\namapengujib}{[Nama dan gelar]}\\
+\metanip{\nippengujib}\par
 \endgroup
 
-\vspace{8pt}
+\vspace{10pt}
 {\centering
 Disahkan oleh,\\
-Koordinator Program Studi Teknik Informatika\\
-Fakultas Teknologi Industri\\
-Institut Teknologi Sumatera\par
-\vspace{0.85cm}
-\placeholder{[Nama dan gelar]}\\
-\placeholder{NIP. [………………]}\par}
+Koordinator Program Studi \meta{\theprodi}{[Program Studi]}\\
+Fakultas \meta{\thefakultas}{[Fakultas]}\\
+\meta{\theinstitut}{[Nama Institut]}\par
+\vspace{0.9cm}
+\meta{\namakaprodi}{[Nama dan gelar]}\\
+\metanip{\nipkaprodi}\par}
 \endgroup
 \clearpage
