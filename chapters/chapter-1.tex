@@ -44,14 +44,14 @@ Tujuan yang hendak dicapai melalui penelitian ini meliputi:
 
 Ruang lingkup dan batasan operasional penelitian ini ditetapkan sebagai berikut:
 \begin{enumerate}[leftmargin=*,nosep]
-  \item Evaluasi perbandingan utama terbatas pada korpus audio terbuka DEAM (1.802 klip musik 45 detik sebagai proksi lagu dengan anotasi emosi kontinu 2~Hz, dipisah melalui \textit{song-level holdout split} 70\%/15\%/15\%). Penelitian ini tidak membandingkan performa model usulan secara lintas dataset; replikasi pada DMDD dan MSD-224 hanya berfungsi memeriksa kelayakan model acuan.
-  \item Sesuai protokol resmi DEAM, 15 detik pertama tiap klip diabaikan sehingga analisis bertumpu pada segmen stabil detik ke-15,0 sampai ke-44,5 (60 \textit{timestamp}), dengan proksi batas \textit{intro} dan \textit{outro} sebagaimana didefinisikan pada Subbab~1.1 dan dirinci pada Subbab~3.2 serta Subbab~3.3.
-  \item Ruang koordinat afektif dibatasi pada model sirkumpleks dua dimensi ortogonal Russell (\textit{Valence} dan \textit{Arousal}) dalam rentang $[-1{,}0, +1{,}0]$, serta representasi trajektori dibatasi pada vektor linier selisih rata-rata \textit{outro} terhadap \textit{intro} (bukan pencocokan kurva penuh seperti \textit{Dynamic Time Warping}).
+  \item Evaluasi utama terbatas pada korpus DEAM (1.802 klip 45 detik beranotasi 2~Hz, \textit{song-level holdout split} 70\%/15\%/15\%) tanpa perbandingan lintas dataset bagi model usulan.
+  \item Analisis hanya memakai segmen stabil detik ke-15,0 sampai ke-44,5 (60 \textit{timestamp}) dengan proksi batas \textit{intro} dan \textit{outro} sesuai protokol DEAM.
+  \item Representasi emosi dibatasi pada ruang \textit{Valence-Arousal} Russell ($[-1{,}0, +1{,}0]$) dengan trajektori berupa vektor linier selisih \textit{outro} terhadap \textit{intro}, bukan pencocokan kurva penuh.
   \item Fitur akustik dibatasi pada 15 fitur Librosa (MFCC 1 sampai 6, \textit{spectral centroid}, \textit{spectral rolloff}, \textit{spectral flatness}, \textit{zero-crossing rate}, energi RMS, tempo, dan \textit{chroma} 1 sampai 3) yang direduksi melalui PCA 12 dimensi, tanpa melibatkan fitur \textit{deep audio embedding} (seperti MERT atau HuBERT) maupun lirik.
-  \item Pembanding dibatasi pada model acuan (\textit{static-point matching}) dan model kontrol (\textit{Random Retrieval}), tidak mencakup pendekatan lain pada Subbab~1.1 (\textit{Flow Moods}, \textit{Text2Playlist}, pembelajaran penguatan, Wilkins et al., atau Zeng dan Umrawal). Panjang daftar putar dibatasi $M \in \{5, 10, 15\}$ pada empat rute komputasional resmi; pengecualian rute Q1 ke Q2 pada uji persepsi pendengar dicatat sebagai keterbatasan studi lanjutan.
+  \item Pembanding terbatas pada model acuan (\textit{static-point matching}) dan model kontrol (\textit{Random Retrieval}) dengan panjang $M \in \{5, 10, 15\}$ pada empat rute komputasional resmi, sedangkan rute Q1 ke Q2 dikecualikan dari uji persepsi pendengar.
   \item Penelusuran kandidat tahap pertama dibatasi pada KNN deterministik agar pembandingan terhadap model acuan berjalan setara (\textit{head-to-head}).
-  \item Uji persepsi pendengar terbatas sebagai studi laboratorium awal pada minimal 30 responden lokal homogen berusia 19 sampai 25 tahun (\textit{purposive sampling}), sehingga generalisasi lintas budaya, lintas usia, dan preferensi genre berada di luar cakupan penelitian. Rincian kriteria responden, potongan stimulus, etika persetujuan sadar, serta pelindungan data pribadi sesuai Undang-Undang Nomor 27 Tahun 2022~\cite{uu272022pdp} diuraikan pada Subbab~3.6.
-  \item Penelitian ini tidak mencakup pengembangan aplikasi, sistem \textit{real-time}, maupun pengujian skalabilitas pada katalog jutaan lagu; spesifikasi perangkat keras dan pustaka dirinci pada Subbab~3.4.
+  \item Uji persepsi pendengar terbatas sebagai studi laboratorium awal ($N \ge 30$, usia 19 sampai 25 tahun, \textit{purposive sampling}), tanpa klaim generalisasi lintas budaya, lintas usia, maupun preferensi genre.
+  \item Penelitian ini tidak mencakup pengembangan aplikasi, sistem \textit{real-time}, maupun pengujian skalabilitas pada katalog jutaan lagu.
 \end{enumerate}
 
 \subbagian{1.5 Manfaat Penelitian}
@@ -59,8 +59,8 @@ Ruang lingkup dan batasan operasional penelitian ini ditetapkan sebagai berikut:
 
 Penelitian ini diharapkan memberikan manfaat pada dua aspek utama:
 \begin{enumerate}[leftmargin=*,nosep]
-  \item \textbf{Manfaat Teoretis (bagi peneliti MIR lanjutan):} memperkaya kajian pembangkitan daftar putar \textit{mood-arc} melalui bukti empiris pemodelan anotasi emosi kontinu \textit{Valence-Arousal} sebagai trajektori temporal, isolasi kontribusi tiap komponen lewat uji ablasi, serta analisis keterkaitan antara metrik komputasional objektif ($\mathcal{S}$, $\mathcal{E}$, dan $\mathcal{CBJC}$) dan hasil uji persepsi pendengar.
-  \item \textbf{Manfaat Praktis (bagi pengembang prototipe sistem rekomendasi musik):} menyediakan rancangan arsitektur awal beserta modul kode Python deterministik yang dapat direproduksi, skrip evaluasi, dan instrumen uji persepsi pendengar yang dievaluasi pada korpus DEAM di skala laboratorium sebagai pijakan riset lanjutan sebelum uji skalabilitas atau penerapan pada layanan penyiaran musik digital.
+  \item Manfaat Teoretis menambah kajian \textit{generate playlist mood-arc} melalui bukti empiris pemodelan anotasi emosi kontinu \textit{Valence-Arousal} sebagai trajektori temporal, isolasi kontribusi tiap komponen lewat uji ablasi, serta analisis keterkaitan antara metrik komputasional objektif ($\mathcal{S}$, $\mathcal{E}$, dan $\mathcal{CBJC}$) dan persepsi pendengar.
+  \item Manfaat Praktis bagi pengembang sistem rekomendasi musik, penelitian ini menyediakan rancangan arsitektur awal beserta modul kode Python deterministik yang dapat direproduksi, skrip evaluasi, dan instrumen uji persepsi pendengar yang dievaluasi pada korpus DEAM di skala laboratorium sebagai pijakan riset lanjutan sebelum uji skalabilitas atau penerapan pada layanan penyiaran musik digital.
 \end{enumerate}
 
 \needspace{8\baselineskip}
